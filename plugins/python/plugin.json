@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "id": "python",
+  "name": "Python",
+  "version": "0.1.0",
+  "description": "Python: tree-sitter coloring and pyright.",
+  "publisher": "swala-plugins",
+  "authors": [
+    "The swala-plugins contributors"
+  ],
+  "tags": [
+    "python"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/forinda/swala-plugins",
+  "swala": ">=0.3.0",
+  "contributes": {
+    "grammars": [
+      {
+        "name": "python",
+        "names": [
+          "py",
+          "python3",
+          "python2",
+          "pypy",
+          "pypy3"
+        ],
+        "file_types": [
+          ".py",
+          ".pyi",
+          ".pyw"
+        ],
+        "source": {
+          "repository": "https://github.com/tree-sitter/tree-sitter-python",
+          "rev": "293fdc02038ee2bf0e2e206711b69c90ac0d413f",
+          "path": "src"
+        },
+        "highlights": "queries/highlights.scm",
+        "later_wins": true,
+        "lexer": {
+          "line_comments": [
+            "#"
+          ],
+          "quotes": [
+            "\"",
+            "'"
+          ],
+          "numbers": true
+        }
+      }
+    ],
+    "language_servers": [
+      {
+        "name": "pyright",
+        "language": "python",
+        "file_types": [
+          ".py",
+          ".pyi",
+          ".pyw"
+        ],
+        "command": [
+          "pyright-langserver",
+          "--stdio"
+        ],
+        "install_hint": "npm i -g pyright (or basedpyright: pip install basedpyright)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "id": "typescript",
+  "name": "TypeScript",
+  "version": "0.1.0",
+  "description": "TypeScript and TSX: tree-sitter coloring and typescript-language-server.",
+  "publisher": "swala-plugins",
+  "authors": [
+    "The swala-plugins contributors"
+  ],
+  "tags": [
+    "typescript",
+    "tsx",
+    "web"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/forinda/swala-plugins",
+  "swala": ">=0.3.0",
+  "contributes": {
+    "grammars": [
+      {
+        "name": "typescript",
+        "names": [
+          "ts",
+          "mts",
+          "cts",
+          "deno",
+          "bun"
+        ],
+        "file_types": [
+          ".ts",
+          ".mts",
+          ".cts"
+        ],
+        "source": {
+          "repository": "https://github.com/tree-sitter/tree-sitter-typescript",
+          "rev": "f975a621f4e7f532fe322e13c4f79495e0a7b2e7",
+          "path": "typescript/src"
+        },
+        "highlights": "queries/typescript/highlights.scm",
+        "injections": "queries/injections.scm",
+        "later_wins": true,
+        "lexer": {
+          "line_comments": [
+            "//"
+          ],
+          "quotes": [
+            "\"",
+            "'",
+            "`"
+          ],
+          "numbers": true
+        }
+      },
+      {
+        "name": "tsx",
+        "names": [
+          "typescriptreact"
+        ],
+        "file_types": [
+          ".tsx"
+        ],
+        "source": {
+          "repository": "https://github.com/tree-sitter/tree-sitter-typescript",
+          "rev": "f975a621f4e7f532fe322e13c4f79495e0a7b2e7",
+          "path": "tsx/src"
+        },
+        "highlights": "queries/tsx/highlights.scm",
+        "injections": "queries/injections.scm",
+        "later_wins": true,
+        "lexer": {
+          "line_comments": [
+            "//"
+          ],
+          "quotes": [
+            "\"",
+            "'",
+            "`"
+          ],
+          "numbers": true
+        }
+      }
+    ],
+    "language_servers": [
+      {
+        "name": "typescript-language-server",
+        "language": "typescript",
+        "file_types": [
+          ".ts",
+          ".mts",
+          ".cts"
+        ],
+        "command": [
+          "typescript-language-server",
+          "--stdio"
+        ],
+        "install_hint": "npm i -g typescript typescript-language-server"
+      },
+      {
+        "name": "typescript-language-server-tsx",
+        "language": "typescriptreact",
+        "file_types": [
+          ".tsx"
+        ],
+        "command": [
+          "typescript-language-server",
+          "--stdio"
+        ],
+        "install_hint": "npm i -g typescript typescript-language-server"
+      }
+    ]
+  }
+}
