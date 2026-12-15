@@ -12,7 +12,7 @@ again:
 
 ```sh
 mkdir -p ~/.local/share/swala/plugins
-curl -fsSL https://github.com/forinda/swala-plugins/releases/download/python-1.0.0/python-1.0.0.tar.gz \
+curl -fsSL https://github.com/forinda/swala-plugins/releases/download/python@1.0.0/python@1.0.0.tar.gz \
   | tar -xz -C ~/.local/share/swala/plugins
 ```
 
@@ -23,7 +23,7 @@ Every plugin's latest version, with its archive's URL and sha256, is in
 { "schema": 1, "plugins": [ { "id": "python", "version": "1.0.0", "name": "Python", "description": "…",
   "publisher": "…", "authors": ["…"], "tags": ["…"], "kinds": ["grammars", "language_servers"], "swala": ">=0.3.0",
   "languages": ["python"], "file_types": [".py", ".pyi"], "files": [],
-  "url": "https://…/python-1.0.0.tar.gz", "sha256": "…", "size": 123456 } ] }
+  "url": "https://…/python@1.0.0.tar.gz", "sha256": "…", "size": 123456 } ] }
 ```
 
 ## Layout

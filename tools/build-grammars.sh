@@ -5,6 +5,8 @@
 # plugins/<id>/grammars/<name>/<arch>-linux.so, as swala looks for them.
 # Needs git, jq and zig (0.17).
 set -euo pipefail
+# Only https, whatever a repository URL says (no ext::, no file://).
+export GIT_ALLOW_PROTOCOL=https
 root=$(cd "$(dirname "$0")/.." && pwd)
 work="$root/.work"
 targets=(x86_64 aarch64)
@@ -15,15 +17,17 @@ for dir in "$@"; do
     repo=$(jq -r '.source.repository // empty' <<<"$g")
     rev=$(jq -r '.source.rev // empty' <<<"$g")
     sub=$(jq -r '.source.path // "src"' <<<"$g")
-    if [[ -z "$repo" || -z "$rev" ]]; then
-      echo "$dir: grammar $name: no source to build from" >&2
+    # Untrusted (a pull request's): checked before git or a path sees them.
+    if ! [[ "$name" =~ ^[a-z0-9][a-z0-9-]{0,63}$ && "$repo" =~ ^https://[A-Za-z0-9._~/-]+$ && "$rev" =~ ^[0-9a-f]{40}$ ]] \
+      || [[ "$sub" == /* || "/$sub/" == */../* || ! "$sub" =~ ^[A-Za-z0-9._/-]+$ ]]; then
+      echo "$dir: grammar $name: its name or source isn't one (https URL, 40-hex commit, a path inside)" >&2
       exit 1
     fi
     src="$work/$(basename "$dir")-$name"
     if [[ ! -d "$src/.git" ]] || [[ $(git -C "$src" rev-parse HEAD) != "$rev" ]]; then
       rm -rf "$src"
       git init -q "$src"
-      git -C "$src" fetch -q --depth 1 "$repo" "$rev"
+      git -C "$src" fetch -q --depth 1 -- "$repo" "$rev"
       git -C "$src" checkout -q FETCH_HEAD
     fi
     files=("$src/$sub/parser.c")

@@ -23,6 +23,7 @@ for id in "${changed[@]}"; do
   tools/build-grammars.sh "$dir" >/dev/null
   swala --plugin check "$dir" || status=1
   new=$(jq -r .version "$dir/plugin.json")
+  [[ "$new" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "$dir/plugin.json: version $new: 1.2.3 only" >&2; status=1; }
   if old=$(git show "$base:$dir/plugin.json" 2>/dev/null | jq -r .version); then
     if [[ "$old" == "$new" || $(printf '%s\n%s\n' "$old" "$new" | sort -V | tail -1) != "$new" ]]; then
       echo "$dir/plugin.json: version $new: raise it over $old" >&2

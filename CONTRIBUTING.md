@@ -60,5 +60,5 @@ queries, the licenses. A grammar is native code that runs inside swala, so its s
 loads it too, running its code: run it on plugins you'd install, and CI runs it with a read-only token and no
 secrets.
 
-On merge to `main`, `tools/package.sh` releases each new version as `<id>-<version>.tar.gz` (tag `<id>-<version>`)
+On merge to `main`, `tools/package.sh` releases each new version as `<id>@<version>.tar.gz` (tag `<id>@<version>`)
 and updates `index.json` in the `index` release.
