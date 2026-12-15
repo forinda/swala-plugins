@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "dotenv",
+  "name": ".env",
+  "version": "0.1.0",
+  "description": ".env files (.env, .env.local, prod.env) colored by swala's lexer: comments, export, keys, values and their ${VAR} references. No language server: nothing in them leaves swala.",
+  "publisher": "swala-plugins",
+  "authors": ["The swala-plugins contributors"],
+  "tags": ["dotenv", "env", "config"],
+  "license": "MIT",
+  "homepage": "https://github.com/forinda/swala-plugins",
+  "swala": ">=0.3.0",
+  "contributes": {
+    "grammars": [
+      {
+        "name": "dotenv",
+        "names": ["env"],
+        "file_types": [".env"],
+        "files": [".env", ".env.*"],
+        "lexer": {
+          "line_comments": ["#"],
+          "quotes": ["\"", "'"],
+          "interpolate": ["\""],
+          "keywords": ["export"],
+          "key_value": "=",
+          "variables": "$"
+        }
+      }
+    ]
+  }
+}
