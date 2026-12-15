@@ -12,7 +12,8 @@ work="$root/.work"
 targets=(x86_64 aarch64)
 for dir in "$@"; do
   dir=$(cd "$dir" && pwd)
-  jq -c '.contributes.grammars // [] | .[]' "$dir/plugin.json" | while read -r g; do
+  # Lexer rules alone (no highlights) have nothing to build.
+  jq -c '.contributes.grammars // [] | .[] | select(.highlights)' "$dir/plugin.json" | while read -r g; do
     name=$(jq -r .name <<<"$g")
     repo=$(jq -r '.source.repository // empty' <<<"$g")
     rev=$(jq -r '.source.rev // empty' <<<"$g")
