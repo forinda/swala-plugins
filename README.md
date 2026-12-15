@@ -1,0 +1,48 @@
+# swala-plugins
+
+Plugins for [swala](https://github.com/forinda/swala): languages (grammars and language servers), and later themes,
+icon sets, formatters and linters. swala itself comes with JSON, Zig and Markdown; everything else is a plugin
+here, so swala stays small and you add only what you use.
+
+## Installing
+
+Until swala installs them itself (forinda/swala#99), unpack a plugin's archive from
+[Releases](https://github.com/forinda/swala-plugins/releases) into `~/.local/share/swala/plugins/` and start swala
+again:
+
+```sh
+mkdir -p ~/.local/share/swala/plugins
+curl -fsSL https://github.com/forinda/swala-plugins/releases/download/python-1.0.0/python-1.0.0.tar.gz \
+  | tar -xz -C ~/.local/share/swala/plugins
+```
+
+Every plugin's latest version, with its archive's URL and sha256, is in
+[`index.json`](https://github.com/forinda/swala-plugins/releases/download/index/index.json):
+
+```json
+{ "schema": 1, "plugins": [ { "id": "python", "version": "1.0.0", "name": "Python", "description": "…",
+  "publisher": "…", "authors": ["…"], "tags": ["…"], "kinds": ["grammars", "language_servers"], "swala": ">=0.3.0",
+  "languages": ["python"], "file_types": [".py", ".pyi"], "files": [],
+  "url": "https://…/python-1.0.0.tar.gz", "sha256": "…", "size": 123456 } ] }
+```
+
+## Layout
+
+```
+plugins/<id>/plugin.json      the manifest (swala's README, "Plugins", says what's in it)
+plugins/<id>/queries/*.scm    a grammar's queries
+plugins/<id>/LICENSE*         the licenses of what the plugin carries
+SWALA_REF                     the swala commit CI checks plugins with
+tools/new-plugin.sh           starts a plugin in this layout (CONTRIBUTING.md)
+tools/                        build, check and package scripts
+```
+
+Grammar libraries are built by CI from each grammar's pinned `source` and never committed. Language servers are
+never committed either: a plugin names a program on `PATH`, or a download by URL and sha256.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+The repository is MIT licensed; each plugin states its own license and carries those of what it ships (a grammar's,
+its queries').

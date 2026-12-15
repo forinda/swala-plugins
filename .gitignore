@@ -1,0 +1,6 @@
+# Built by tools/build-grammars.sh, never committed.
+plugins/*/grammars/*/*.so
+plugins/*/grammars/*/*.dylib
+plugins/*/grammars/*/*.dll
+/out/
+/.work/

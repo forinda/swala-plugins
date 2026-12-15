@@ -1,0 +1,64 @@
+# Contributing a plugin
+
+One plugin per pull request, in `plugins/<id>/`, the folder named for its id (`a-z`, `0-9`, `-`). Start it with
+the template, so it has the layout CI takes:
+
+```sh
+tools/new-plugin.sh toml --name TOML \
+  --grammar https://github.com/tree-sitter-grammars/tree-sitter-toml v0.7.0 \
+  --server "taplo lsp stdio" "cargo install taplo-cli --features lsp" \
+  --ext .toml
+```
+
+It pins the tag to its commit, copies the grammar's queries and license, writes `plugin.json`, builds the grammar
+and runs `swala --plugin check`. Fill in what it marks `TODO`; CI refuses a plugin with a `TODO` left.
+
+A plugin holds only:
+
+```
+plugin.json
+README.md                     optional
+LICENSE-<what>                each license of what it carries
+queries/*.scm                 a grammar's queries (queries/<grammar>/*.scm with several grammars)
+themes/*.json, icons/*.svg    when those kinds come
+```
+
+## The manifest
+
+`plugin.json` as swala's README ("Plugins") describes it, and here also:
+
+- `authors` (one at least) and `tags` (one at least).
+- `version`, raised on every change: CI compares it with `main`'s.
+- Each grammar's `source`, where CI builds it from:
+  `{ "repository": "https://github.com/…", "rev": "<a commit's 40-character SHA>", "path": "src" }`. A tag or a
+  branch isn't taken: the commit is what's reviewed.
+
+## Grammars
+
+- Its queries live in the plugin (`queries/highlights.scm`, `queries/injections.scm`), copied from the grammar's
+  repository at that commit, or written for swala; say which at the top of each file. A query in swala's capture
+  names (`keyword`, `string`, `function`…: swala's README, "Themes") colors best.
+- The grammar's license goes in the plugin, as `LICENSE-<grammar>`.
+- Libraries are built by `tools/build-grammars.sh` for `x86_64-linux` and `aarch64-linux` (glibc 2.31 and later),
+  with `zig cc`. Build and check one locally:
+
+  ```sh
+  tools/build-grammars.sh plugins/<id>
+  swala --plugin check plugins/<id>
+  ```
+
+## Language servers
+
+Name a program on `PATH` with an `install_hint`, or a `download` per platform: its URL, sha256 and size. CI fetches
+every download and compares its sha256. Never commit a server's binary.
+
+## Review
+
+CI runs `swala --plugin check` (swala at `SWALA_REF`) on every changed plugin, after building its grammars; checks
+the version was raised; and fetches downloads. A maintainer reviews the rest: the grammar's source and commit, the
+queries, the licenses. A grammar is native code that runs inside swala, so its source is read before it's taken. `swala --plugin check`
+loads it too, running its code: run it on plugins you'd install, and CI runs it with a read-only token and no
+secrets.
+
+On merge to `main`, `tools/package.sh` releases each new version as `<id>-<version>.tar.gz` (tag `<id>-<version>`)
+and updates `index.json` in the `index` release.

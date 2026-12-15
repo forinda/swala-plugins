@@ -1,0 +1,38 @@
+name: CI
+
+# `swala --plugin check` loads each grammar built from the pull request's
+# sources: its code runs here. So this is pull_request, never
+# pull_request_target: a read-only token and no secrets. Packaging, which
+# can write, never loads a grammar.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.0
+      # swala at SWALA_REF, for `swala --plugin check`: the reader swala
+      # itself uses.
+      - name: Build swala
+        run: |
+          git clone -q https://github.com/forinda/swala ../swala
+          git -C ../swala checkout -q "$(cat SWALA_REF)"
+          (cd ../swala && zig build -Doptimize=ReleaseSafe)
+          echo "$PWD/../swala/zig-out/bin" >> "$GITHUB_PATH"
+      - name: Check changed plugins
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: tools/check.sh

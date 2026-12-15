@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Packages every plugin whose version has no release yet: grammars built,
+# out/<id>-<version>.tar.gz, released as tag <id>-<version>; then
+# index.json (all plugins' latest) uploaded to the rolling `index`
+# release. Run by the release workflow on main. Needs gh, jq, git, zig.
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)
+cd "$root"
+repo=${GITHUB_REPOSITORY:-forinda/swala-plugins}
+mkdir -p out
+entries=()
+for dir in plugins/*/; do
+  dir=${dir%/}; id=$(basename "$dir")
+  m="$dir/plugin.json"; version=$(jq -r .version "$m"); tag="$id-$version"
+  archive="out/$tag.tar.gz"
+  if gh release view "$tag" -R "$repo" >/dev/null 2>&1; then
+    gh release download "$tag" -R "$repo" -p "$tag.tar.gz" -D out --clobber
+  else
+    tools/build-grammars.sh "$dir" >/dev/null
+    tar -C plugins --sort=name --owner=0 --group=0 --numeric-owner --mtime='2026-01-01' -czf "$archive" "$id"
+    gh release create "$tag" -R "$repo" --title "$id $version" --notes "$id $version" "$archive"
+  fi
+  sha=$(sha256sum "$archive" | cut -d' ' -f1); size=$(stat -c %s "$archive")
+  entries+=("$(jq -c --arg url "https://github.com/$repo/releases/download/$tag/$tag.tar.gz" --arg sha "$sha" --argjson size "$size" '{
+    id, version, name, description, publisher, authors, tags, swala,
+    kinds: (.contributes // {} | keys),
+    languages: [.contributes.grammars // [] | .[] | .name] + [.contributes.language_servers // [] | .[] | .language] | unique,
+    file_types: [(.contributes.grammars // [] | .[] | .file_types // [] | .[]), (.contributes.language_servers // [] | .[] | .file_types // [] | .[]), (.contributes.file_types // {} | keys[])] | unique,
+    files: [.contributes.grammars // [] | .[] | .files // [] | .[]] | unique,
+    url: $url, sha256: $sha, size: $size }' "$m")")
+done
+printf '%s\n' "${entries[@]}" | jq -s '{ schema: 1, plugins: . }' > out/index.json
+gh release view index -R "$repo" >/dev/null 2>&1 || gh release create index -R "$repo" --title "Plugin index" --notes "index.json: every plugin's latest version." --latest=false
+gh release upload index -R "$repo" out/index.json --clobber
