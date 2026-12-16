@@ -62,7 +62,7 @@
           "pyright-langserver",
           "--stdio"
         ],
-        "install_hint": "npm i -g pyright (or basedpyright: pip install basedpyright)"
+        "install_hint": "npm i -g pyright"
       }
     ]
   }

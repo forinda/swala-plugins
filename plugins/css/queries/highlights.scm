@@ -3,6 +3,10 @@
 ; --- queries/highlights.scm ---
 (comment) @comment
 
+; Before the generic tag_name and class_name captures: the first pattern to match wins.
+(pseudo_element_selector (tag_name) @attribute)
+(pseudo_class_selector (class_name) @attribute)
+
 (tag_name) @tag
 (nesting_selector) @tag
 (universal_selector) @tag
@@ -38,8 +42,6 @@
 (property_name) @property
 (feature_name) @property
 
-(pseudo_element_selector (tag_name) @attribute)
-(pseudo_class_selector (class_name) @attribute)
 (attribute_name) @attribute
 
 (function_name) @function

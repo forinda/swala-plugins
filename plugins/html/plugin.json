@@ -3,7 +3,7 @@
   "id": "html",
   "name": "HTML",
   "version": "0.1.0",
-  "description": "HTML: tree-sitter coloring (scripts and styles in their languages) and vscode-html-language-server.",
+  "description": "HTML: tree-sitter coloring (scripts and styles in their languages, with the JavaScript and CSS plugins installed) and vscode-html-language-server.",
   "publisher": "swala-plugins",
   "authors": [
     "The swala-plugins contributors"
