@@ -1,0 +1,80 @@
+{
+  "title": "Rosé Pine",
+  "author": "Rosé Pine",
+  "inherits": "dark",
+  "variant": "dark",
+  "ui": {
+    "background": "#191724",
+    "surface": "#191724",
+    "text": "#e0def4",
+    "text_muted": "#928eab",
+    "accent": "#c4a7e7",
+    "caret": "#817e96",
+    "selection": "#383546",
+    "selection_unfocused": "#2b2938",
+    "border": "#66656e",
+    "control": "#232034",
+    "control_hover": "#2b2938",
+    "on_accent": "#191724",
+    "scrollbar": "#676471",
+    "scrollbar_hot": "#666475",
+    "invalid": "#eb6f92",
+    "warning": "#f6c177"
+  },
+  "syntax": {
+    "keyword": "#5089a0",
+    "function": "#ebbcba",
+    "type": "#9ccfd8",
+    "variable": {
+      "color": "#e0def4",
+      "italic": true
+    },
+    "constant": "#ebbcba",
+    "string": "#f6c177",
+    "number": "#ebbcba",
+    "comment": {
+      "color": "#827f97",
+      "italic": true
+    },
+    "operator": "#5089a0",
+    "punctuation": "#e0def4",
+    "property": {
+      "color": "#e0def4",
+      "italic": true
+    },
+    "tag": "#9ccfd8",
+    "attribute": {
+      "color": "#c4a7e7",
+      "italic": true
+    },
+    "namespace": "#9ccfd8",
+    "macro": "#ebbcba",
+    "escape": "#5089a0",
+    "label": "#ebbcba",
+    "error": "#eb6f92",
+    "heading": {
+      "color": "#9ccfd8",
+      "bold": true
+    },
+    "emphasis": {
+      "color": "#e0def4",
+      "italic": true
+    },
+    "strong": {
+      "color": "#e0def4",
+      "bold": true
+    },
+    "link": "#f6c177",
+    "literal": "#f6c177",
+    "function.builtin": {
+      "color": "#eb6f92",
+      "italic": true
+    },
+    "variable.parameter": {
+      "color": "#c4a7e7",
+      "italic": true
+    },
+    "type.builtin": "#5089a0",
+    "markup.list": "#908caa"
+  }
+}
