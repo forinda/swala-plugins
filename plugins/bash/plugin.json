@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "id": "bash",
+  "name": "Shell",
+  "version": "0.1.0",
+  "description": "Shell scripts (sh, bash, zsh, dash) as Bash: tree-sitter coloring and bash-language-server.",
+  "publisher": "swala-plugins",
+  "authors": [
+    "The swala-plugins contributors"
+  ],
+  "tags": [
+    "bash",
+    "shell",
+    "zsh"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/forinda/swala-plugins",
+  "swala": ">=0.3.0",
+  "contributes": {
+    "grammars": [
+      {
+        "name": "bash",
+        "names": [
+          "sh",
+          "shell",
+          "zsh",
+          "dash",
+          "ksh",
+          "shellscript"
+        ],
+        "file_types": [
+          ".sh",
+          ".bash",
+          ".zsh",
+          ".ksh"
+        ],
+        "files": [
+          ".bashrc",
+          ".bash_profile",
+          ".bash_login",
+          ".bash_logout",
+          ".bash_aliases",
+          ".profile",
+          ".zshrc",
+          ".zshenv",
+          ".zprofile",
+          ".zlogin",
+          ".zlogout",
+          ".envrc",
+          "PKGBUILD",
+          "APKBUILD"
+        ],
+        "source": {
+          "repository": "https://github.com/tree-sitter/tree-sitter-bash",
+          "rev": "a06c2e4415e9bc0346c6b86d401879ffb44058f7",
+          "path": "src"
+        },
+        "highlights": "queries/highlights.scm",
+        "lexer": {
+          "line_comments": [
+            "#"
+          ],
+          "quotes": [
+            "\"",
+            "'"
+          ],
+          "numbers": true
+        }
+      }
+    ],
+    "language_servers": [
+      {
+        "name": "bash-language-server",
+        "language": "shellscript",
+        "file_types": [
+          ".sh",
+          ".bash",
+          ".zsh",
+          ".ksh"
+        ],
+        "command": [
+          "bash-language-server",
+          "start"
+        ],
+        "install_hint": "npm i -g bash-language-server (it runs shellcheck when that's on PATH)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "html",
+  "name": "HTML",
+  "version": "0.1.0",
+  "description": "HTML: tree-sitter coloring (scripts and styles in their languages, with the JavaScript and CSS plugins installed) and vscode-html-language-server.",
+  "publisher": "swala-plugins",
+  "authors": [
+    "The swala-plugins contributors"
+  ],
+  "tags": [
+    "html",
+    "web"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/forinda/swala-plugins",
+  "swala": ">=0.3.0",
+  "contributes": {
+    "grammars": [
+      {
+        "name": "html",
+        "names": [
+          "htm",
+          "xhtml"
+        ],
+        "file_types": [
+          ".html",
+          ".htm",
+          ".xhtml"
+        ],
+        "source": {
+          "repository": "https://github.com/tree-sitter/tree-sitter-html",
+          "rev": "5a5ca8551a179998360b4a4ca2c0f366a35acc03",
+          "path": "src"
+        },
+        "highlights": "queries/highlights.scm",
+        "injections": "queries/injections.scm",
+        "lexer": {
+          "quotes": [
+            "\"",
+            "'"
+          ]
+        }
+      }
+    ],
+    "language_servers": [
+      {
+        "name": "vscode-html",
+        "language": "html",
+        "file_types": [
+          ".html",
+          ".htm",
+          ".xhtml"
+        ],
+        "command": [
+          "vscode-html-language-server",
+          "--stdio"
+        ],
+        "install_hint": "npm i -g vscode-langservers-extracted"
+      }
+    ]
+  }
+}

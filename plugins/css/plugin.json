@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "css",
+  "name": "CSS",
+  "version": "0.1.0",
+  "description": "CSS: tree-sitter coloring and vscode-css-language-server.",
+  "publisher": "swala-plugins",
+  "authors": [
+    "The swala-plugins contributors"
+  ],
+  "tags": [
+    "css",
+    "web"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/forinda/swala-plugins",
+  "swala": ">=0.3.0",
+  "contributes": {
+    "grammars": [
+      {
+        "name": "css",
+        "file_types": [
+          ".css"
+        ],
+        "source": {
+          "repository": "https://github.com/tree-sitter/tree-sitter-css",
+          "rev": "dda5cfc5722c429eaba1c910ca32c2c0c5bb1a3f",
+          "path": "src"
+        },
+        "highlights": "queries/highlights.scm",
+        "lexer": {
+          "quotes": [
+            "\"",
+            "'"
+          ],
+          "numbers": true
+        }
+      }
+    ],
+    "language_servers": [
+      {
+        "name": "vscode-css",
+        "language": "css",
+        "file_types": [
+          ".css"
+        ],
+        "command": [
+          "vscode-css-language-server",
+          "--stdio"
+        ],
+        "install_hint": "npm i -g vscode-langservers-extracted"
+      }
+    ]
+  }
+}
