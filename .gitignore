@@ -2,5 +2,7 @@
 plugins/*/grammars/*/*.so
 plugins/*/grammars/*/*.dylib
 plugins/*/grammars/*/*.dll
+# Built by tools/build-wasm.sh, never committed.
+plugins/*/*.wasm
 /out/
 /.work/

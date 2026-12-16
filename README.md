@@ -1,7 +1,7 @@
 # swala-plugins
 
-Plugins for [swala](https://github.com/forinda/swala): languages (grammars and language servers), and later themes,
-icon sets, formatters and linters. swala itself comes with JSON, Zig and Markdown; everything else is a plugin
+Plugins for [swala](https://github.com/forinda/swala): languages (grammars and language servers), code plugins
+that run in swala's WebAssembly sandbox (Pets: an ASCII cat), and later themes, icon sets, formatters and linters. swala itself comes with JSON, Zig and Markdown; everything else is a plugin
 here, so swala stays small and you add only what you use.
 
 ## Installing
@@ -32,12 +32,14 @@ Every plugin's latest version, with its archive's URL and sha256, is in
 plugins/<id>/plugin.json      the manifest (swala's README, "Plugins", says what's in it)
 plugins/<id>/queries/*.scm    a grammar's queries
 plugins/<id>/LICENSE*         the licenses of what the plugin carries
+plugins/<id>/src/*.zig        a code plugin's source, built to <name>.wasm
 SWALA_REF                     the swala commit CI checks plugins with
 tools/new-plugin.sh           starts a plugin in this layout (CONTRIBUTING.md)
 tools/                        build, check and package scripts
 ```
 
-Grammar libraries are built by CI from each grammar's pinned `source` and never committed. Language servers are
+Grammar libraries are built by CI from each grammar's pinned `source`, and code plugins' modules from their `src/`
+(`tools/build-wasm.sh`); neither is committed. Language servers are
 never committed either: a plugin names a program on `PATH`, or a download by URL and sha256.
 
 ## Contributing

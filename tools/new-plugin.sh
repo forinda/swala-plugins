@@ -2,21 +2,22 @@
 # Starts a plugin in the repo's layout, so every plugin looks the same:
 #
 #   tools/new-plugin.sh <id> [--name "Display Name"] [--grammar <git url> <tag or commit> [path]]
-#                            [--server "<program> <args>" "<install hint>"] [--ext .x]...
+#                            [--server "<program> <args>" "<install hint>"] [--ext .x]... [--wasm]
 #
 # It writes plugins/<id>/plugin.json (version 0.1.0); with --grammar, the
 # grammar pinned to the tag's commit, its queries in queries/ and its
 # license as LICENSE-<repo>, then builds it and runs `swala --plugin check`
-# when swala is on PATH. Fill in what it marks TODO.
+# when swala is on PATH. With --wasm, a code plugin: src/<id>.zig with a
+# panel of its own, built to <id>.wasm. Fill in what it marks TODO.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
-usage() { sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+usage() { sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
 [[ $# -ge 1 ]] || usage
 id=$1; shift
 [[ "$id" =~ ^[a-z0-9][a-z0-9-]{0,63}$ ]] || { echo "id: a-z, 0-9 and -, up to 64" >&2; exit 2; }
 dir="$root/plugins/$id"
 [[ -e "$dir" ]] && { echo "$dir: there already" >&2; exit 1; }
-name=$id; repo=; ref=; sub=src; server=; hint=; exts=()
+name=$id; repo=; ref=; sub=src; server=; hint=; exts=(); wasm=
 while [[ $# -gt 0 ]]; do
   case $1 in
     --name) name=$2; shift 2 ;;
@@ -24,6 +25,7 @@ while [[ $# -gt 0 ]]; do
       if [[ $# -gt 0 && $1 != --* ]]; then sub=$1; shift; fi ;;
     --server) server=$2; hint=$3; shift 3 ;;
     --ext) exts+=("$2"); shift 2 ;;
+    --wasm) wasm=1; shift ;;
     *) usage ;;
   esac
 done
@@ -74,16 +76,50 @@ if [[ -n "$server" ]]; then
     [ { name: ($n | ascii_downcase | gsub("[^a-z0-9-]"; "-")), language: $lang, file_types: $exts,
         command: $cmd, install_hint: $hint } ]')
 fi
-jq -n --arg id "$id" --arg name "$name" --argjson g "$grammars" --argjson s "$servers" '{
+code='null'
+if [[ -n "$wasm" ]]; then
+  mkdir -p "$dir/src"
+  cat > "$dir/src/$id.zig" <<ZIG
+//! $name: a code plugin for swala (API 1, swala's README, "Code plugins").
+//! Built to $id.wasm by tools/build-wasm.sh.
+
+const swala = struct {
+    extern "swala" fn panel_cols(panel: u32) u32;
+    extern "swala" fn panel_rows(panel: u32) u32;
+    extern "swala" fn panel_put(panel: u32, col: u32, row: u32, ptr: [*]const u8, len: u32, style: u32) void;
+    extern "swala" fn panel_clear(panel: u32) void;
+    extern "swala" fn timer(ms: u32) void;
+};
+
+export fn init(api: u32) i32 {
+    if (api != 1) return 1;
+    swala.timer(1000);
+    return 0;
+}
+
+/// TODO: draw your panel; ask for the next tick with swala.timer.
+export fn tick(now: i64) void {
+    _ = now;
+    swala.panel_clear(0);
+    const text = "Hello from $name";
+    swala.panel_put(0, 0, 0, text, text.len, 0);
+    swala.timer(1000);
+}
+ZIG
+  code=$(jq -n --arg m "$id.wasm" --arg id "$id" --arg t "$name" '{ module: $m, api: 1, panels: [ { id: $id, title: $t } ] }')
+fi
+jq -n --arg id "$id" --arg name "$name" --argjson g "$grammars" --argjson s "$servers" --argjson c "$code" '{
   schema: 1, id: $id, name: $name, version: "0.1.0",
   description: "TODO: one line, what it brings.",
   publisher: "swala-plugins", authors: ["TODO: Your Name <you@example.org>"], tags: [$id],
   license: "MIT", homepage: "https://github.com/forinda/swala-plugins", swala: ">=0.3.0",
   contributes: ({} + (if ($g|length) > 0 then { grammars: $g } else {} end)
-                   + (if ($s|length) > 0 then { language_servers: $s } else {} end)) }' > "$dir/plugin.json"
+                   + (if ($s|length) > 0 then { language_servers: $s } else {} end)
+                   + (if $c then { wasm: $c } else {} end)) }' > "$dir/plugin.json"
 echo "$dir: made; fill in its TODOs:"
 grep -rn TODO "$dir" | sed "s|$root/||"
-if [[ -n "$repo" ]]; then
+if [[ -n "$repo" || -n "$wasm" ]]; then
   "$root/tools/build-grammars.sh" "$dir" >/dev/null
+  "$root/tools/build-wasm.sh" "$dir" >/dev/null
   if command -v swala >/dev/null; then swala --plugin check "$dir" || true; fi
 fi

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Checks the plugins changed since $BASE (a git ref, default origin/main):
-# `swala --plugin check` on each (built grammars first), its version
+# `swala --plugin check` on each (built grammars and code first), its version
 # raised over the base's, and every language server download fetched and
 # its sha256 compared. Needs swala on PATH (SWALA_REF's), git, jq, curl.
 set -euo pipefail
@@ -15,12 +15,13 @@ for id in "${changed[@]}"; do
   # The layout tools/new-plugin.sh makes, and nothing else.
   while read -r f; do
     case $f in
-      plugin.json|README.md|LICENSE*|queries/*.scm|queries/*/*.scm|themes/*.json|icons/*.svg) ;;
+      plugin.json|README.md|LICENSE*|queries/*.scm|queries/*/*.scm|themes/*.json|icons/*.svg|src/*.zig) ;;
       *) echo "$dir/$f: not part of a plugin's layout (CONTRIBUTING.md)" >&2; status=1 ;;
     esac
   done < <(git ls-files -- "$dir" | sed "s|^$dir/||")
-  grep -rn "TODO" "$dir" --include=plugin.json --include='*.scm' >&2 && { echo "$dir: TODOs left" >&2; status=1; }
+  grep -rn "TODO" "$dir" --include=plugin.json --include='*.scm' --include='*.zig' >&2 && { echo "$dir: TODOs left" >&2; status=1; }
   tools/build-grammars.sh "$dir" >/dev/null
+  tools/build-wasm.sh "$dir" >/dev/null
   swala --plugin check "$dir" || status=1
   new=$(jq -r .version "$dir/plugin.json")
   [[ "$new" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "$dir/plugin.json: version $new: 1.2.3 only" >&2; status=1; }

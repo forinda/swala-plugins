@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "pets",
+  "name": "Pets",
+  "version": "0.1.0",
+  "description": "An ASCII cat in a panel: it walks, naps when left alone, and purrs when clicked.",
+  "publisher": "swala-plugins",
+  "authors": [
+    "The swala-plugins contributors"
+  ],
+  "tags": [
+    "fun",
+    "pets",
+    "ascii"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/forinda/swala-plugins",
+  "swala": ">=0.4.0",
+  "contributes": {
+    "wasm": {
+      "module": "pet.wasm",
+      "api": 1,
+      "panels": [
+        {
+          "id": "pets",
+          "title": "Pets"
+        }
+      ]
+    }
+  }
+}
