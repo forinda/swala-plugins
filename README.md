@@ -44,8 +44,9 @@ Every plugin's latest version, with its archive's URL and sha256, is in
 
 ## Themes
 
-Each a light and a dark variant, following the desktop's color scheme; pick one in swala's settings window (Ctrl+Comma,
-Theme) or with `"theme": "<plugin>:<name>"` (`"github-theme:dimmed"`) in config.json.
+Each a light and a dark variant, following the desktop's color scheme. Install the plugin by its id, not a theme's
+name (`swala --plugin install vscode-theme`), then pick one in swala's settings window (Ctrl+Comma, Theme) or with
+`"theme": "<plugin>:<name>"` (`"vscode-theme:plus"`) in config.json.
 
 | Plugin | Themes (`<plugin>:<name>`) |
 |---|---|
