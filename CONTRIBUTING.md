@@ -13,6 +13,9 @@ tools/new-plugin.sh toml --name TOML \
 It pins the tag to its commit, copies the grammar's queries and license, writes `plugin.json`, builds the grammar
 and runs `swala --plugin check`. Fill in what it marks `TODO`; CI refuses a plugin with a `TODO` left.
 
+A language with no tree-sitter grammar worth its size (`.env`) can be colored by `lexer` rules alone: a grammar
+entry with no `highlights` and no `source` (swala's README, Plugins). Nothing is built for it.
+
 A plugin holds only:
 
 ```
