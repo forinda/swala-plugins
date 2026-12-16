@@ -1,0 +1,81 @@
+{
+  "title": "Catppuccin Frappé",
+  "author": "Catppuccin",
+  "inherits": "dark",
+  "variant": "dark",
+  "ui": {
+    "background": "#303446",
+    "surface": "#292c3c",
+    "text": "#c6d0f5",
+    "text_muted": "#caccd6",
+    "accent": "#bbcdf5",
+    "caret": "#f2d5cf",
+    "selection": "#54596f",
+    "selection_unfocused": "#51566b",
+    "border": "#797e93",
+    "control": "#414559",
+    "control_hover": "#393d50",
+    "on_accent": "#232634",
+    "scrollbar": "#7a7e8e",
+    "scrollbar_hot": "#777d97",
+    "invalid": "#e78284",
+    "warning": "#ef9f76"
+  },
+  "syntax": {
+    "keyword": "#ca9ee6",
+    "function": {
+      "color": "#8caaee",
+      "italic": true
+    },
+    "type": {
+      "color": "#e5c890",
+      "italic": true
+    },
+    "variable": "#c6d0f5",
+    "constant": "#ef9f76",
+    "string": "#a6d189",
+    "number": "#ef9f76",
+    "comment": {
+      "color": "#949cbb",
+      "italic": true
+    },
+    "operator": "#81c8be",
+    "punctuation": "#949cbb",
+    "property": {
+      "color": "#e5c890",
+      "italic": true
+    },
+    "tag": "#8caaee",
+    "attribute": "#e5c890",
+    "namespace": "#e5c890",
+    "macro": {
+      "color": "#8caaee",
+      "italic": true
+    },
+    "escape": "#f4b8e4",
+    "label": "#c6d0f5",
+    "error": "#e78284",
+    "heading": {
+      "color": "#ca9ee6",
+      "bold": true
+    },
+    "emphasis": {
+      "color": "#e78284",
+      "italic": true
+    },
+    "strong": {
+      "color": "#e78284",
+      "bold": true
+    },
+    "link": "#8caaee",
+    "literal": "#a6d189",
+    "variable.parameter": {
+      "color": "#ea999c",
+      "italic": true
+    },
+    "type.builtin": "#ca9ee6",
+    "constant.builtin": "#e78284",
+    "markup.list": "#81c8be",
+    "markup.quote": "#f4b8e4"
+  }
+}
