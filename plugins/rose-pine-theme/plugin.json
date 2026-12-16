@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "rose-pine-theme",
+  "name": "Rosé Pine",
+  "version": "0.1.0",
+  "description": "Rosé Pine: Dawn for light, the main theme or Moon for dark.",
+  "publisher": "swala-plugins",
+  "authors": [
+    "Rosé Pine (colors)",
+    "The swala-plugins contributors (port)"
+  ],
+  "tags": [
+    "theme",
+    "light",
+    "dark",
+    "muted"
+  ],
+  "license": "MIT",
+  "homepage": "https://rosepinetheme.com",
+  "swala": ">=0.4.0",
+  "contributes": {
+    "themes": [
+      {
+        "name": "main",
+        "title": "Rosé Pine",
+        "light": "themes/dawn.json",
+        "dark": "themes/main.json"
+      },
+      {
+        "name": "moon",
+        "title": "Rosé Pine Moon",
+        "light": "themes/dawn.json",
+        "dark": "themes/moon.json"
+      }
+    ]
+  }
+}

@@ -24,7 +24,8 @@ README.md                     optional
 LICENSE-<what>                each license of what it carries
 queries/*.scm                 a grammar's queries (queries/<grammar>/*.scm with several grammars)
 src/*.zig                     a code plugin's source (src/<name>.zig, built to <name>.wasm)
-themes/*.json, icons/*.svg    when those kinds come
+themes/*.json                 a theme's light and dark files
+icons/*.svg                   when that kind comes
 ```
 
 ## The manifest
@@ -63,6 +64,36 @@ one locally:
 tools/build-wasm.sh plugins/<id>
 swala --plugin check plugins/<id>
 ```
+
+## Themes
+
+A theme plugin's id ends in `-theme` (`catppuccin-theme`), so it never takes the name a language or another
+kind of plugin for the same project would want (a `vscode` or `github` plugin of another kind later). A theme is a pair, `contributes.themes`: `{ "name", "title", "light": "themes/<l>.json", "dark": "themes/<d>.json" }`,
+both files in the plugin (swala's README, "Themes", says what a theme file holds). Several pairs may share a light or
+a dark file. Each file:
+
+- inherits `dark` or `light` (or another file in the plugin) and sets every `ui` color and every role in `syntax`
+  (`keyword`, `function`, `type`, `variable`, `constant`, `string`, `number`, `comment`, `operator`, `punctuation`,
+  `property`, `tag`, `attribute`, `namespace`, `macro`, `escape`, `label`, `error`, `heading`, `emphasis`, `strong`,
+  `link`, `literal`), so nothing comes from the preset by accident; dotted names (`variable.parameter`) where the
+  theme tells them apart;
+- has a `title` and an `author`;
+- passes zui's contrast pairs ([theme-pairs.json](https://github.com/forinda/z-ui/blob/main/docs/theme-pairs.json):
+  4.5:1 for text and code, 3:1 for borders, scrollbars, the caret, warnings). What was changed from upstream for that
+  goes in the plugin's README.
+
+A port of a VS Code theme can start from `tools/import-vscode-theme.py`, which maps a VS Code theme's workbench and token
+colors (TextMate scopes, then semantic tokens) onto swala's, raises what falls short of the pairs and prints each
+change:
+
+```sh
+curl -fsSLO https://raw.githubusercontent.com/forinda/z-ui/main/docs/theme-pairs.json
+python3 tools/import-vscode-theme.py theme-pairs.json <vscode-theme.json> plugins/<id>/themes/<name>.json "<Title>" "<Author>"
+swala --plugin check plugins/<id>
+```
+
+Look at the result in swala, light and dark, before sending it. The upstream's license goes in the plugin as
+`LICENSE-<upstream>`.
 
 ## Language servers
 

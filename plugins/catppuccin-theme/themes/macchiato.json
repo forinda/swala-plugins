@@ -1,0 +1,81 @@
+{
+  "title": "Catppuccin Macchiato",
+  "author": "Catppuccin",
+  "inherits": "dark",
+  "variant": "dark",
+  "ui": {
+    "background": "#24273a",
+    "surface": "#1e2030",
+    "text": "#cad3f5",
+    "text_muted": "#c0c3ce",
+    "accent": "#abc4f7",
+    "caret": "#f4dbd6",
+    "selection": "#53576c",
+    "selection_unfocused": "#4c5064",
+    "border": "#6d7187",
+    "control": "#363a4f",
+    "control_hover": "#2e3245",
+    "on_accent": "#181926",
+    "scrollbar": "#6e7282",
+    "scrollbar_hot": "#6e738d",
+    "invalid": "#ed8796",
+    "warning": "#f5a97f"
+  },
+  "syntax": {
+    "keyword": "#c6a0f6",
+    "function": {
+      "color": "#8aadf4",
+      "italic": true
+    },
+    "type": {
+      "color": "#eed49f",
+      "italic": true
+    },
+    "variable": "#cad3f5",
+    "constant": "#f5a97f",
+    "string": "#a6da95",
+    "number": "#f5a97f",
+    "comment": {
+      "color": "#939ab7",
+      "italic": true
+    },
+    "operator": "#8bd5ca",
+    "punctuation": "#939ab7",
+    "property": {
+      "color": "#eed49f",
+      "italic": true
+    },
+    "tag": "#8aadf4",
+    "attribute": "#eed49f",
+    "namespace": "#eed49f",
+    "macro": {
+      "color": "#8aadf4",
+      "italic": true
+    },
+    "escape": "#f5bde6",
+    "label": "#cad3f5",
+    "error": "#ed8796",
+    "heading": {
+      "color": "#c6a0f6",
+      "bold": true
+    },
+    "emphasis": {
+      "color": "#ed8796",
+      "italic": true
+    },
+    "strong": {
+      "color": "#ed8796",
+      "bold": true
+    },
+    "link": "#8aadf4",
+    "literal": "#a6da95",
+    "variable.parameter": {
+      "color": "#ee99a0",
+      "italic": true
+    },
+    "type.builtin": "#c6a0f6",
+    "constant.builtin": "#ed8796",
+    "markup.list": "#8bd5ca",
+    "markup.quote": "#f5bde6"
+  }
+}

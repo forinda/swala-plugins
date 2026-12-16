@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "solarized-theme",
+  "name": "Solarized",
+  "version": "0.1.0",
+  "description": "Solarized, Ethan Schoonover's sixteen colors, light and dark.",
+  "publisher": "swala-plugins",
+  "authors": [
+    "Ethan Schoonover (Solarized)",
+    "Microsoft (VS Code port)",
+    "The swala-plugins contributors (port)"
+  ],
+  "tags": [
+    "theme",
+    "light",
+    "dark"
+  ],
+  "license": "MIT",
+  "homepage": "https://ethanschoonover.com/solarized/",
+  "swala": ">=0.4.0",
+  "contributes": {
+    "themes": [
+      {
+        "name": "solarized",
+        "title": "Solarized",
+        "light": "themes/light.json",
+        "dark": "themes/dark.json"
+      }
+    ]
+  }
+}

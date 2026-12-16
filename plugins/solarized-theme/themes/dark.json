@@ -1,0 +1,70 @@
+{
+  "title": "Solarized Dark",
+  "author": "Ethan Schoonover (Solarized), Microsoft (VS Code port)",
+  "inherits": "dark",
+  "variant": "dark",
+  "ui": {
+    "background": "#002b36",
+    "surface": "#00212b",
+    "text": "#839496",
+    "text_muted": "#93a1a1",
+    "accent": "#529e9a",
+    "caret": "#db2f2f",
+    "selection": "#052e38",
+    "selection_unfocused": "#002f3a",
+    "border": "#6f6f84",
+    "control": "#002e3b",
+    "control_hover": "#002f3a",
+    "on_accent": "#002b36",
+    "scrollbar": "#5a757b",
+    "scrollbar_hot": "#5b757a",
+    "invalid": "#ffeaea",
+    "warning": "#cca700"
+  },
+  "syntax": {
+    "keyword": "#859900",
+    "function": "#3794d6",
+    "type": "#d67249",
+    "variable": "#3794d6",
+    "constant": "#b58900",
+    "string": "#2aa198",
+    "number": "#dd649e",
+    "comment": {
+      "color": "#7f9095",
+      "italic": true
+    },
+    "operator": "#859900",
+    "punctuation": "#839496",
+    "property": "#3794d6",
+    "tag": "#3794d6",
+    "attribute": "#93a1a1",
+    "namespace": "#d67249",
+    "macro": "#3794d6",
+    "escape": "#d67249",
+    "label": "#839496",
+    "error": "#e56563",
+    "heading": {
+      "color": "#3794d6",
+      "bold": true
+    },
+    "emphasis": {
+      "color": "#dd649e",
+      "italic": true
+    },
+    "strong": {
+      "color": "#dd649e",
+      "bold": true
+    },
+    "link": "#2aa198",
+    "literal": "#2aa198",
+    "keyword.storage": {
+      "color": "#93a1a1",
+      "bold": true
+    },
+    "type.builtin": "#859900",
+    "string.regexp": "#e56563",
+    "string.special": "#e56563",
+    "markup.list": "#b58900",
+    "markup.quote": "#859900"
+  }
+}
