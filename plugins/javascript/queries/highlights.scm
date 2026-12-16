@@ -61,13 +61,12 @@
  ] @constant
  (#match? @constant "^[A-Z_][A-Z\\d_]+$"))
 
+; swala has no locals: #is-not? local left out, so a local shadowing a builtin is colored as one.
 ((identifier) @variable.builtin
- (#match? @variable.builtin "^(arguments|module|console|window|document)$")
- (#is-not? local))
+ (#match? @variable.builtin "^(arguments|module|console|window|document)$"))
 
 ((identifier) @function.builtin
- (#eq? @function.builtin "require")
- (#is-not? local))
+ (#eq? @function.builtin "require"))
 
 ; Literals
 ;---------
