@@ -23,6 +23,7 @@ plugin.json
 README.md                     optional
 LICENSE-<what>                each license of what it carries
 queries/*.scm                 a grammar's queries (queries/<grammar>/*.scm with several grammars)
+src/*.zig                     a code plugin's source (src/<name>.zig, built to <name>.wasm)
 themes/*.json, icons/*.svg    when those kinds come
 ```
 
@@ -49,6 +50,19 @@ themes/*.json, icons/*.svg    when those kinds come
   tools/build-grammars.sh plugins/<id>
   swala --plugin check plugins/<id>
   ```
+
+## Code plugins
+
+A plugin that runs code (a pet, a game, a clock) is Zig built to WebAssembly, run by swala's own sandbox: it can draw
+in its panels and nothing else (swala's README, "Code plugins"). Start one with `tools/new-plugin.sh <id> --wasm`:
+`src/<id>.zig` and `contributes.wasm` in its manifest. `tools/build-wasm.sh` builds it (`wasm32-freestanding`,
+`ReleaseSmall`) into the module the manifest names; the `.wasm` is never committed, CI builds it. Build and check
+one locally:
+
+```sh
+tools/build-wasm.sh plugins/<id>
+swala --plugin check plugins/<id>
+```
 
 ## Language servers
 

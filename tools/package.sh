@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Packages every plugin whose version has no release yet: grammars built,
+# Packages every plugin whose version has no release yet: grammars and code built,
 # out/<id>@<version>.tar.gz, released as tag <id>@<version> (@ is in
 # neither an id nor a version, so no two plugins share a tag); then
 # index.json (all plugins' latest) uploaded to the rolling `index`
@@ -25,6 +25,7 @@ for dir in plugins/*/; do
     [[ $(tar -xzOf "$archive" "$id/plugin.json" | jq -r '.id + "@" + .version') == "$tag" ]] || { echo "$tag: its archive isn't $tag" >&2; exit 1; }
   else
     tools/build-grammars.sh "$dir" >/dev/null
+    tools/build-wasm.sh "$dir" >/dev/null
     tar -C plugins --sort=name --owner=0 --group=0 --numeric-owner --mtime='2026-01-01' -czf "$archive" "$id"
     gh release create "$tag" -R "$repo" --title "$id $version" --notes "$id $version" "$archive"
   fi
