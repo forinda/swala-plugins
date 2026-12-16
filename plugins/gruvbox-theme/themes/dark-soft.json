@@ -1,0 +1,66 @@
+{
+  "title": "Gruvbox Dark Soft",
+  "author": "Pavel Pertsev (gruvbox), jdinhify (VS Code port)",
+  "inherits": "dark",
+  "variant": "dark",
+  "ui": {
+    "background": "#32302f",
+    "surface": "#32302f",
+    "text": "#ebdbb2",
+    "text_muted": "#e1dcd4",
+    "accent": "#d2dfda",
+    "caret": "#ebdbb2",
+    "selection": "#445c44",
+    "selection_unfocused": "#765d2f",
+    "border": "#7c7978",
+    "control": "#32302f",
+    "control_hover": "#373433",
+    "on_accent": "#000000",
+    "scrollbar": "#7d7977",
+    "scrollbar_hot": "#807871",
+    "invalid": "#e07b77",
+    "warning": "#d79921"
+  },
+  "syntax": {
+    "keyword": "#fc6857",
+    "function": "#fabd2f",
+    "type": "#fabd2f",
+    "variable": "#83a598",
+    "constant": "#83a598",
+    "string": "#b8bb26",
+    "number": "#d3869b",
+    "comment": {
+      "color": "#a3968a",
+      "italic": true
+    },
+    "operator": "#8ec07c",
+    "punctuation": "#a89984",
+    "property": "#73a474",
+    "tag": "#8ec07c",
+    "attribute": "#fabd2f",
+    "namespace": "#fabd2f",
+    "macro": "#fabd2f",
+    "escape": "#d3869b",
+    "label": "#fabd2f",
+    "error": "#e07b77",
+    "heading": {
+      "color": "#fe8019",
+      "bold": true
+    },
+    "emphasis": {
+      "color": "#ebdbb2",
+      "italic": true
+    },
+    "strong": {
+      "color": "#ebdbb2",
+      "bold": true
+    },
+    "link": "#d3869b",
+    "literal": "#8ec07c",
+    "keyword.storage": "#fe8019",
+    "constant.builtin": "#d3869b",
+    "string.regexp": "#fe8019",
+    "string.special": "#fe8019",
+    "markup.list": "#a89984"
+  }
+}

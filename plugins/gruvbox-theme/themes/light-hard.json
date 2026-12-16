@@ -1,0 +1,66 @@
+{
+  "title": "Gruvbox Light Hard",
+  "author": "Pavel Pertsev (gruvbox), jdinhify (VS Code port)",
+  "inherits": "light",
+  "variant": "light",
+  "ui": {
+    "background": "#f9f5d7",
+    "surface": "#f9f5d7",
+    "text": "#3c3836",
+    "text_muted": "#6c6057",
+    "accent": "#076678",
+    "caret": "#3c3836",
+    "selection": "#e0e3c3",
+    "selection_unfocused": "#eadebd",
+    "border": "#978c72",
+    "control": "#f9f5d7",
+    "control_hover": "#f2e8c6",
+    "on_accent": "#ffffff",
+    "scrollbar": "#928b77",
+    "scrollbar_hot": "#978b75",
+    "invalid": "#cc241d",
+    "warning": "#b7821c"
+  },
+  "syntax": {
+    "keyword": "#9d0006",
+    "function": "#9a6411",
+    "type": "#9a6411",
+    "variable": "#076678",
+    "constant": "#076678",
+    "string": "#77720e",
+    "number": "#8f3f71",
+    "comment": {
+      "color": "#796c60",
+      "italic": true
+    },
+    "operator": "#427b58",
+    "punctuation": "#7a6d62",
+    "property": "#507952",
+    "tag": "#427b58",
+    "attribute": "#9a6411",
+    "namespace": "#9a6411",
+    "macro": "#9a6411",
+    "escape": "#8f3f71",
+    "label": "#9a6411",
+    "error": "#cc241d",
+    "heading": {
+      "color": "#af3a03",
+      "bold": true
+    },
+    "emphasis": {
+      "color": "#3c3836",
+      "italic": true
+    },
+    "strong": {
+      "color": "#3c3836",
+      "bold": true
+    },
+    "link": "#8f3f71",
+    "literal": "#427b58",
+    "keyword.storage": "#af3a03",
+    "constant.builtin": "#8f3f71",
+    "string.regexp": "#af3a03",
+    "string.special": "#af3a03",
+    "markup.list": "#7a6d62"
+  }
+}
