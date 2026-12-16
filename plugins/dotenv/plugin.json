@@ -2,14 +2,14 @@
   "schema": 1,
   "id": "dotenv",
   "name": ".env",
-  "version": "0.1.0",
-  "description": ".env files (.env, .env.local, prod.env) colored by swala's lexer: comments, export, keys, values and their ${VAR} references. No language server: nothing in them leaves swala.",
+  "version": "0.2.0",
+  "description": ".env files (.env, .env.local, prod.env) colored by swala's lexer: comments, export, keys, values and their ${VAR} references; values hidden as bullets until shown (the eye in the status bar). No language server: nothing in them leaves swala.",
   "publisher": "swala-plugins",
   "authors": ["The swala-plugins contributors"],
   "tags": ["dotenv", "env", "config"],
   "license": "MIT",
   "homepage": "https://github.com/forinda/swala-plugins",
-  "swala": ">=0.3.0",
+  "swala": ">=0.4.0",
   "contributes": {
     "grammars": [
       {
@@ -23,7 +23,8 @@
           "interpolate": ["\""],
           "keywords": ["export"],
           "key_value": "=",
-          "variables": "$"
+          "variables": "$",
+          "conceal": "values"
         }
       }
     ]
