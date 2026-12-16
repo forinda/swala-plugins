@@ -1,7 +1,7 @@
 # swala-plugins
 
 Plugins for [swala](https://github.com/forinda/swala): languages (grammars and language servers), code plugins
-that run in swala's WebAssembly sandbox (Pets: an ASCII cat), and later themes, icon sets, formatters and linters. swala itself comes with JSON, Zig and Markdown; everything else is a plugin
+that run in swala's WebAssembly sandbox (Pets: an ASCII cat), color themes, and later icon sets, formatters and linters. swala itself comes with JSON, Zig and Markdown; everything else is a plugin
 here, so swala stays small and you add only what you use.
 
 ## Installing
@@ -26,6 +26,20 @@ Every plugin's latest version, with its archive's URL and sha256, is in
   "url": "https://…/python@1.0.0.tar.gz", "sha256": "…", "size": 123456 } ] }
 ```
 
+## Themes
+
+Each a light and a dark variant, following the desktop's color scheme; pick one in swala's settings window (Ctrl+Comma,
+Theme) or with `"theme": "<plugin>:<name>"` (`"github-theme:dimmed"`) in config.json.
+
+| Plugin | Themes (`<plugin>:<name>`) |
+|---|---|
+| `catppuccin-theme` | `mocha`, `macchiato`, `frappe` (each with Latte for light) |
+| `rose-pine-theme` | `main`, `moon` (each with Dawn for light) |
+| `gruvbox-theme` | `medium`, `hard`, `soft` |
+| `github-theme` | `default`, `dimmed`, `high-contrast`, `colorblind`, `classic` |
+| `vscode-theme` | `plus` (Light+ / Dark+), `classic` (Visual Studio), `high-contrast` |
+| `solarized-theme` | `solarized` |
+
 ## Layout
 
 ```
@@ -33,6 +47,7 @@ plugins/<id>/plugin.json      the manifest (swala's README, "Plugins", says what
 plugins/<id>/queries/*.scm    a grammar's queries
 plugins/<id>/LICENSE*         the licenses of what the plugin carries
 plugins/<id>/src/*.zig        a code plugin's source, built to <name>.wasm
+plugins/<id>/themes/*.json    a theme plugin's light and dark files
 SWALA_REF                     the swala commit CI checks plugins with
 tools/new-plugin.sh           starts a plugin in this layout (CONTRIBUTING.md)
 tools/                        build, check and package scripts

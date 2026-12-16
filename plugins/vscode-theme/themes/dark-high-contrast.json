@@ -1,0 +1,61 @@
+{
+  "title": "Dark High Contrast",
+  "author": "Microsoft (VS Code)",
+  "inherits": "dark",
+  "variant": "dark",
+  "ui": {
+    "background": "#000000",
+    "surface": "#000000",
+    "text": "#ffffff",
+    "text_muted": "#d3d3d3",
+    "accent": "#ffffff",
+    "caret": "#ffffff",
+    "selection": "#767676",
+    "selection_unfocused": "#1f1f1f",
+    "border": "#5a5a5a",
+    "control": "#000000",
+    "control_hover": "#141414",
+    "on_accent": "#000000",
+    "scrollbar": "#666666",
+    "scrollbar_hot": "#8c8c8c",
+    "invalid": "#f14c4c",
+    "warning": "#cca700"
+  },
+  "syntax": {
+    "keyword": "#c586c0",
+    "function": "#dcdcaa",
+    "type": "#4ec9b0",
+    "variable": "#9cdcfe",
+    "constant": "#569cd6",
+    "string": "#ce9178",
+    "number": "#b5cea8",
+    "comment": "#7ca668",
+    "operator": "#d4d4d4",
+    "punctuation": "#ffffff",
+    "property": "#d4d4d4",
+    "tag": "#569cd6",
+    "attribute": "#9cdcfe",
+    "namespace": "#4ec9b0",
+    "macro": "#dcdcaa",
+    "escape": "#569cd6",
+    "label": "#ffffff",
+    "error": "#f44747",
+    "heading": {
+      "color": "#6796e6",
+      "bold": true
+    },
+    "emphasis": {
+      "color": "#ffffff",
+      "italic": true
+    },
+    "strong": {
+      "color": "#ffffff",
+      "bold": true
+    },
+    "link": "#ce9178",
+    "literal": "#ce9178",
+    "keyword.storage": "#569cd6",
+    "string.regexp": "#d16969",
+    "string.special": "#d16969"
+  }
+}

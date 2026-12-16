@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "gruvbox-theme",
+  "name": "Gruvbox",
+  "version": "0.1.0",
+  "description": "Gruvbox, retro groove colors, light and dark, in medium, hard and soft contrast.",
+  "publisher": "swala-plugins",
+  "authors": [
+    "Pavel Pertsev (gruvbox)",
+    "jdinhify (VS Code port)",
+    "The swala-plugins contributors (port)"
+  ],
+  "tags": [
+    "theme",
+    "light",
+    "dark",
+    "retro"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/morhetz/gruvbox",
+  "swala": ">=0.4.0",
+  "contributes": {
+    "themes": [
+      {
+        "name": "medium",
+        "title": "Gruvbox",
+        "light": "themes/light-medium.json",
+        "dark": "themes/dark-medium.json"
+      },
+      {
+        "name": "hard",
+        "title": "Gruvbox Hard",
+        "light": "themes/light-hard.json",
+        "dark": "themes/dark-hard.json"
+      },
+      {
+        "name": "soft",
+        "title": "Gruvbox Soft",
+        "light": "themes/light-soft.json",
+        "dark": "themes/dark-soft.json"
+      }
+    ]
+  }
+}

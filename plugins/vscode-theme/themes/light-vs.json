@@ -1,0 +1,63 @@
+{
+  "title": "Light (Visual Studio)",
+  "author": "Microsoft (VS Code)",
+  "inherits": "light",
+  "variant": "light",
+  "ui": {
+    "background": "#ffffff",
+    "surface": "#ffffff",
+    "text": "#000000",
+    "text_muted": "#616161",
+    "accent": "#000000",
+    "caret": "#000000",
+    "selection": "#bfbfbf",
+    "selection_unfocused": "#e5ebf1",
+    "border": "#949494",
+    "control": "#ffffff",
+    "control_hover": "#e8e8e8",
+    "on_accent": "#ffffff",
+    "scrollbar": "#949494",
+    "scrollbar_hot": "#737373",
+    "invalid": "#e51400",
+    "warning": "#bf8803"
+  },
+  "syntax": {
+    "keyword": "#0000ff",
+    "function": "#000000",
+    "type": "#000000",
+    "variable": "#000000",
+    "constant": "#0000ff",
+    "string": "#a31515",
+    "number": "#098658",
+    "comment": "#008000",
+    "operator": "#000000",
+    "punctuation": "#000000",
+    "property": "#e50000",
+    "tag": "#800000",
+    "attribute": "#e50000",
+    "namespace": "#000000",
+    "macro": "#0000ff",
+    "escape": "#000000",
+    "label": "#000000",
+    "error": "#cd3131",
+    "heading": {
+      "color": "#800000",
+      "bold": true
+    },
+    "emphasis": {
+      "color": "#800080",
+      "italic": true
+    },
+    "strong": {
+      "color": "#000080",
+      "bold": true
+    },
+    "link": "#a31515",
+    "literal": "#800000",
+    "variable.builtin": "#0000ff",
+    "type.builtin": "#0000ff",
+    "string.regexp": "#811f3f",
+    "string.special": "#811f3f",
+    "markup.list": "#0451a5"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "title": "Catppuccin Mocha",
+  "author": "Catppuccin",
+  "inherits": "dark",
+  "variant": "dark",
+  "ui": {
+    "background": "#1e1e2e",
+    "surface": "#181825",
+    "text": "#cdd6f4",
+    "text_muted": "#bdbfc8",
+    "accent": "#9dc1fb",
+    "caret": "#f5e0dc",
+    "selection": "#515466",
+    "selection_unfocused": "#4a4d5e",
+    "border": "#66697c",
+    "control": "#313244",
+    "control_hover": "#29293a",
+    "on_accent": "#11111b",
+    "scrollbar": "#686978",
+    "scrollbar_hot": "#6c7086",
+    "invalid": "#f38ba8",
+    "warning": "#fab387"
+  },
+  "syntax": {
+    "keyword": "#cba6f7",
+    "function": {
+      "color": "#89b4fa",
+      "italic": true
+    },
+    "type": {
+      "color": "#f9e2af",
+      "italic": true
+    },
+    "variable": "#cdd6f4",
+    "constant": "#fab387",
+    "string": "#a6e3a1",
+    "number": "#fab387",
+    "comment": {
+      "color": "#9399b2",
+      "italic": true
+    },
+    "operator": "#94e2d5",
+    "punctuation": "#9399b2",
+    "property": {
+      "color": "#f9e2af",
+      "italic": true
+    },
+    "tag": "#89b4fa",
+    "attribute": "#f9e2af",
+    "namespace": "#f9e2af",
+    "macro": {
+      "color": "#89b4fa",
+      "italic": true
+    },
+    "escape": "#f5c2e7",
+    "label": "#cdd6f4",
+    "error": "#f38ba8",
+    "heading": {
+      "color": "#cba6f7",
+      "bold": true
+    },
+    "emphasis": {
+      "color": "#f38ba8",
+      "italic": true
+    },
+    "strong": {
+      "color": "#f38ba8",
+      "bold": true
+    },
+    "link": "#89b4fa",
+    "literal": "#a6e3a1",
+    "variable.parameter": {
+      "color": "#eba0ac",
+      "italic": true
+    },
+    "type.builtin": "#cba6f7",
+    "constant.builtin": "#f38ba8",
+    "markup.list": "#94e2d5",
+    "markup.quote": "#f5c2e7"
+  }
+}

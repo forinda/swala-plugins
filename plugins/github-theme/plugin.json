@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "github-theme",
+  "name": "GitHub",
+  "version": "0.1.0",
+  "description": "GitHub's themes: default, dimmed, high contrast, colorblind and classic, light and dark.",
+  "publisher": "swala-plugins",
+  "authors": [
+    "GitHub (Primer)",
+    "The swala-plugins contributors (port)"
+  ],
+  "tags": [
+    "theme",
+    "light",
+    "dark",
+    "high-contrast",
+    "colorblind"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/primer/github-vscode-theme",
+  "swala": ">=0.4.0",
+  "contributes": {
+    "themes": [
+      {
+        "name": "default",
+        "title": "GitHub",
+        "light": "themes/light-default.json",
+        "dark": "themes/dark-default.json"
+      },
+      {
+        "name": "dimmed",
+        "title": "GitHub Dimmed",
+        "light": "themes/light-default.json",
+        "dark": "themes/dark-dimmed.json"
+      },
+      {
+        "name": "high-contrast",
+        "title": "GitHub High Contrast",
+        "light": "themes/light-high-contrast.json",
+        "dark": "themes/dark-high-contrast.json"
+      },
+      {
+        "name": "colorblind",
+        "title": "GitHub Colorblind",
+        "light": "themes/light-colorblind.json",
+        "dark": "themes/dark-colorblind.json"
+      },
+      {
+        "name": "classic",
+        "title": "GitHub Classic",
+        "light": "themes/light.json",
+        "dark": "themes/dark.json"
+      }
+    ]
+  }
+}

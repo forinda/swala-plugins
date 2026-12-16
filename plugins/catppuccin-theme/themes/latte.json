@@ -1,0 +1,81 @@
+{
+  "title": "Catppuccin Latte",
+  "author": "Catppuccin",
+  "inherits": "light",
+  "variant": "light",
+  "ui": {
+    "background": "#eff1f5",
+    "surface": "#e6e9ef",
+    "text": "#4c4f69",
+    "text_muted": "#565861",
+    "accent": "#1851c3",
+    "caret": "#a7695b",
+    "selection": "#d5d7dd",
+    "selection_unfocused": "#dee0e6",
+    "border": "#828590",
+    "control": "#ccd0da",
+    "control_hover": "#dee1e8",
+    "on_accent": "#dce0e8",
+    "scrollbar": "#83848a",
+    "scrollbar_hot": "#818492",
+    "invalid": "#d00f39",
+    "warning": "#e2590a"
+  },
+  "syntax": {
+    "keyword": "#8839ef",
+    "function": {
+      "color": "#1d63ed",
+      "italic": true
+    },
+    "type": {
+      "color": "#986114",
+      "italic": true
+    },
+    "variable": "#4c4f69",
+    "constant": "#bb4908",
+    "string": "#327d22",
+    "number": "#bb4908",
+    "comment": {
+      "color": "#6a6c7d",
+      "italic": true
+    },
+    "operator": "#13797f",
+    "punctuation": "#6a6c7d",
+    "property": {
+      "color": "#986114",
+      "italic": true
+    },
+    "tag": "#1d63ed",
+    "attribute": "#986114",
+    "namespace": "#986114",
+    "macro": {
+      "color": "#1d63ed",
+      "italic": true
+    },
+    "escape": "#a1518c",
+    "label": "#4c4f69",
+    "error": "#d20f39",
+    "heading": {
+      "color": "#8839ef",
+      "bold": true
+    },
+    "emphasis": {
+      "color": "#d20f39",
+      "italic": true
+    },
+    "strong": {
+      "color": "#d20f39",
+      "bold": true
+    },
+    "link": "#1d63ed",
+    "literal": "#327d22",
+    "variable.parameter": {
+      "color": "#c43b47",
+      "italic": true
+    },
+    "type.builtin": "#8839ef",
+    "constant.builtin": "#d20f39",
+    "markup.list": "#13797f",
+    "markup.quote": "#a1518c"
+  }
+}

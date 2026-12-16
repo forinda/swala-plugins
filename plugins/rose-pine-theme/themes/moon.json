@@ -1,0 +1,80 @@
+{
+  "title": "Rosé Pine Moon",
+  "author": "Rosé Pine",
+  "inherits": "dark",
+  "variant": "dark",
+  "ui": {
+    "background": "#232136",
+    "surface": "#232136",
+    "text": "#e0def4",
+    "text_muted": "#9b98b3",
+    "accent": "#c4a7e7",
+    "caret": "#87849b",
+    "selection": "#3d3a50",
+    "selection_unfocused": "#333045",
+    "border": "#6d6c7a",
+    "control": "#322e49",
+    "control_hover": "#333045",
+    "on_accent": "#232136",
+    "scrollbar": "#6e6b7c",
+    "scrollbar_hot": "#6d6b7f",
+    "invalid": "#eb6f92",
+    "warning": "#f6c177"
+  },
+  "syntax": {
+    "keyword": "#4693b3",
+    "function": "#ea9a97",
+    "type": "#9ccfd8",
+    "variable": {
+      "color": "#e0def4",
+      "italic": true
+    },
+    "constant": "#ea9a97",
+    "string": "#f6c177",
+    "number": "#ea9a97",
+    "comment": {
+      "color": "#8b889f",
+      "italic": true
+    },
+    "operator": "#4693b3",
+    "punctuation": "#e0def4",
+    "property": {
+      "color": "#e0def4",
+      "italic": true
+    },
+    "tag": "#9ccfd8",
+    "attribute": {
+      "color": "#c4a7e7",
+      "italic": true
+    },
+    "namespace": "#9ccfd8",
+    "macro": "#ea9a97",
+    "escape": "#4693b3",
+    "label": "#ea9a97",
+    "error": "#eb6f92",
+    "heading": {
+      "color": "#9ccfd8",
+      "bold": true
+    },
+    "emphasis": {
+      "color": "#e0def4",
+      "italic": true
+    },
+    "strong": {
+      "color": "#e0def4",
+      "bold": true
+    },
+    "link": "#f6c177",
+    "literal": "#f6c177",
+    "function.builtin": {
+      "color": "#eb6f92",
+      "italic": true
+    },
+    "variable.parameter": {
+      "color": "#c4a7e7",
+      "italic": true
+    },
+    "type.builtin": "#4693b3",
+    "markup.list": "#908caa"
+  }
+}
