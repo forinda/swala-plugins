@@ -6,7 +6,21 @@ here, so swala stays small and you add only what you use.
 
 ## Installing
 
-Until swala installs them itself (forinda/swala#99), unpack a plugin's archive from
+From swala 0.4.0, install a plugin by its id with swala's CLI (or from Settings, `Ctrl+,` › **Plugins**). swala reads
+the [index](#the-index), downloads the plugin's archive, checks its sha256 and unpacks it into
+`~/.local/share/swala/plugins/<id>/`:
+
+```sh
+swala --plugin install python   # install the latest version the index has
+swala --plugin list             # the plugins installed, their versions, and whether they're on
+swala --plugin update python    # move to the index's newer version, if there is one
+swala --plugin remove python    # remove it
+swala --plugin check plugins/python  # check a plugin folder as swala reads it (for authors)
+```
+
+### By hand
+
+With a swala before 0.4.0, unpack a plugin's archive from
 [Releases](https://github.com/forinda/swala-plugins/releases) into `~/.local/share/swala/plugins/` and start swala
 again:
 
@@ -15,6 +29,8 @@ mkdir -p ~/.local/share/swala/plugins
 curl -fsSL https://github.com/forinda/swala-plugins/releases/download/python@1.0.0/python@1.0.0.tar.gz \
   | tar -xz -C ~/.local/share/swala/plugins
 ```
+
+## The index
 
 Every plugin's latest version, with its archive's URL and sha256, is in
 [`index.json`](https://github.com/forinda/swala-plugins/releases/download/index/index.json):
