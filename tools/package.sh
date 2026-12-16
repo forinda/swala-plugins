@@ -3,7 +3,9 @@
 # out/<id>@<version>.tar.gz, released as tag <id>@<version> (@ is in
 # neither an id nor a version, so no two plugins share a tag); then
 # index.json (all plugins' latest) uploaded to the rolling `index`
-# release. Run by the release workflow on main. Needs gh, jq, git, zig.
+# release. A release's notes: the pull requests that changed the plugin
+# since its last release (tools/notes.sh). Run by the release workflow on
+# main, with the whole history. Needs gh, jq, git, zig.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
@@ -26,7 +28,8 @@ for dir in plugins/*/; do
   else
     tools/build-grammars.sh "$dir" >/dev/null
     tar -C plugins --sort=name --owner=0 --group=0 --numeric-owner --mtime='2026-01-01' -czf "$archive" "$id"
-    gh release create "$tag" -R "$repo" --title "$id $version" --notes "$id $version" "$archive"
+    tools/notes.sh "$id" "$tag" >out/notes.md
+    gh release create "$tag" -R "$repo" --title "$id $version" --notes-file out/notes.md "$archive"
   fi
   sha=$(sha256sum "$archive" | cut -d' ' -f1); size=$(stat -c %s "$archive")
   entries+=("$(jq -c --arg url "https://github.com/$repo/releases/download/$tag/$tag.tar.gz" --arg sha "$sha" --argjson size "$size" '{

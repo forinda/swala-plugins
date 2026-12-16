@@ -64,4 +64,6 @@ loads it too, running its code: run it on plugins you'd install, and CI runs it 
 secrets.
 
 On merge to `main`, `tools/package.sh` releases each new version as `<id>@<version>.tar.gz` (tag `<id>@<version>`)
-and updates `index.json` in the `index` release.
+and updates `index.json` in the `index` release. A release's notes are the pull requests that changed the plugin since its last
+release, by title (`tools/notes.sh <id> <tag>` prints them): write titles for the plugin's users. A batch (a pull
+request from a `batch-*` branch) is read as the pull requests and commits it holds.
