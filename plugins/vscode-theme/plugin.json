@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "vscode-theme",
+  "name": "VS Code Themes",
+  "version": "0.1.0",
+  "description": "VS Code's other built-in themes: Light+ and Dark+, Light and Dark (Visual Studio), and the High Contrast pair.",
+  "publisher": "swala-plugins",
+  "authors": [
+    "Microsoft (VS Code)",
+    "The swala-plugins contributors (port)"
+  ],
+  "tags": [
+    "theme",
+    "light",
+    "dark",
+    "high-contrast"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/microsoft/vscode/tree/main/extensions/theme-defaults",
+  "swala": ">=0.4.0",
+  "contributes": {
+    "themes": [
+      {
+        "name": "plus",
+        "title": "VS Code Light+ and Dark+",
+        "light": "themes/light-plus.json",
+        "dark": "themes/dark-plus.json"
+      },
+      {
+        "name": "classic",
+        "title": "Visual Studio Light and Dark",
+        "light": "themes/light-vs.json",
+        "dark": "themes/dark-vs.json"
+      },
+      {
+        "name": "high-contrast",
+        "title": "VS Code High Contrast",
+        "light": "themes/light-high-contrast.json",
+        "dark": "themes/dark-high-contrast.json"
+      }
+    ]
+  }
+}
