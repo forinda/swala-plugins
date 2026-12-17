@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "python",
   "name": "Python",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Python: tree-sitter coloring and pyright.",
   "publisher": "swala-plugins",
   "authors": [
@@ -13,7 +13,7 @@
   ],
   "license": "MIT",
   "homepage": "https://github.com/forinda/swala-plugins",
-  "swala": ">=0.3.0",
+  "swala": ">=0.5.0",
   "contributes": {
     "grammars": [
       {
@@ -64,6 +64,43 @@
         ],
         "install_hint": "npm i -g pyright"
       }
-    ]
+    ],
+    "settings": {
+      "title": "Python",
+      "properties": {
+        "python.analysis.typeCheckingMode": {
+          "type": "string",
+          "enum": [
+            "off",
+            "basic",
+            "standard",
+            "strict"
+          ],
+          "enum_titles": [
+            "Off",
+            "Basic",
+            "Standard",
+            "Strict"
+          ],
+          "default": "standard",
+          "description": "How strictly pyright checks types.",
+          "server": "pyright"
+        },
+        "python.analysis.diagnosticMode": {
+          "type": "string",
+          "enum": [
+            "openFilesOnly",
+            "workspace"
+          ],
+          "enum_titles": [
+            "Open files only",
+            "The whole folder"
+          ],
+          "default": "openFilesOnly",
+          "description": "Which files pyright reports problems for.",
+          "server": "pyright"
+        }
+      }
+    }
   }
 }
