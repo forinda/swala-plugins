@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "clarusjs",
+  "name": "clarusjs",
+  "version": "0.1.0",
+  "description": "clarusjs .tscl templates: HTML tree-sitter coloring (scripts in TypeScript, styles in CSS, with those plugins installed) and the clarusjs language server, clarusjs-ls.",
+  "publisher": "swala-plugins",
+  "authors": [
+    "The swala-plugins contributors"
+  ],
+  "tags": [
+    "clarusjs",
+    "tscl",
+    "web"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/forinda/swala-plugins",
+  "swala": ">=0.3.0",
+  "contributes": {
+    "grammars": [
+      {
+        "name": "tscl",
+        "file_types": [
+          ".tscl"
+        ],
+        "symbol": "tree_sitter_html",
+        "source": {
+          "repository": "https://github.com/tree-sitter/tree-sitter-html",
+          "rev": "5a5ca8551a179998360b4a4ca2c0f366a35acc03",
+          "path": "src"
+        },
+        "highlights": "queries/highlights.scm",
+        "injections": "queries/injections.scm",
+        "lexer": {
+          "quotes": [
+            "\"",
+            "'"
+          ]
+        }
+      }
+    ],
+    "language_servers": [
+      {
+        "name": "clarusjs-ls",
+        "language": "tscl",
+        "file_types": [
+          ".tscl"
+        ],
+        "command": [
+          "clarusjs-ls",
+          "--stdio"
+        ],
+        "install_hint": "npm i -g @clarusjs/language-server"
+      }
+    ]
+  }
+}
