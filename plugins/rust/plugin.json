@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "id": "rust",
+  "name": "Rust",
+  "version": "0.1.0",
+  "description": "Rust: tree-sitter coloring and rust-analyzer, downloaded when it isn't installed.",
+  "publisher": "swala-plugins",
+  "authors": [
+    "The swala-plugins contributors"
+  ],
+  "tags": [
+    "rust"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/forinda/swala-plugins",
+  "swala": ">=0.3.0",
+  "contributes": {
+    "grammars": [
+      {
+        "name": "rust",
+        "names": [
+          "rs"
+        ],
+        "file_types": [
+          ".rs"
+        ],
+        "source": {
+          "repository": "https://github.com/tree-sitter/tree-sitter-rust",
+          "rev": "77a3747266f4d621d0757825e6b11edcbf991ca5",
+          "path": "src"
+        },
+        "highlights": "queries/highlights.scm",
+        "injections": "queries/injections.scm",
+        "later_wins": true,
+        "lexer": {
+          "line_comments": [
+            "//"
+          ],
+          "quotes": [
+            "\""
+          ],
+          "numbers": true
+        }
+      }
+    ],
+    "language_servers": [
+      {
+        "name": "rust-analyzer",
+        "language": "rust",
+        "file_types": [
+          ".rs"
+        ],
+        "command": [
+          "rust-analyzer"
+        ],
+        "install_hint": "rustup component add rust-analyzer",
+        "download": {
+          "linux-x86_64": {
+            "url": "https://github.com/rust-lang/rust-analyzer/releases/download/2026-12-14/rust-analyzer-x86_64-unknown-linux-gnu.gz",
+            "sha256": "44c2436c03cc11c5d937bcb6724f7af28ee82912bc8dfd40d93d552b4f683584",
+            "size": 15791723,
+            "format": "gz"
+          },
+          "linux-aarch64": {
+            "url": "https://github.com/rust-lang/rust-analyzer/releases/download/2026-12-14/rust-analyzer-aarch64-unknown-linux-gnu.gz",
+            "sha256": "f09f3e77c07f928b9dc8d56589fb33104f8fe0a4c2a7ea8cf3984d33f3f34058",
+            "size": 15276944,
+            "format": "gz"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -2,7 +2,7 @@
 # Checks the plugins changed since $BASE (a git ref, default origin/main):
 # `swala --plugin check` on each (built grammars and code first), its version
 # raised over the base's, and every language server download fetched and
-# its sha256 compared. Needs swala on PATH (SWALA_REF's), git, jq, curl.
+# its sha256 and size compared (and those of the packages `with` it). Needs swala on PATH (SWALA_REF's), git, jq, curl.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 base=${BASE:-origin/main}
@@ -15,10 +15,15 @@ for id in "${changed[@]}"; do
   # The layout tools/new-plugin.sh makes, and nothing else.
   while read -r f; do
     case $f in
-      plugin.json|README.md|LICENSE*|queries/*.scm|queries/*/*.scm|themes/*.json|icons/*.svg|src/*.zig) ;;
+      plugin.json|README.md|LICENSE*|icon.svg|queries/*.scm|queries/*/*.scm|themes/*.json|icons/*.json|icons/*.svg|src/*.zig) ;;
       *) echo "$dir/$f: not part of a plugin's layout (CONTRIBUTING.md)" >&2; status=1 ;;
     esac
   done < <(git ls-files -- "$dir" | sed "s|^$dir/||")
+  # Its icon (swala reads at most 64 KiB), named in plugin.json when there.
+  if [[ -f "$dir/icon.svg" ]]; then
+    (( $(wc -c <"$dir/icon.svg") <= 65536 )) || { echo "$dir/icon.svg: over 64 KiB" >&2; status=1; }
+    [[ $(jq -r '.icon // ""' "$dir/plugin.json") == "icon.svg" ]] || { echo "$dir/plugin.json: \"icon\": \"icon.svg\" missing" >&2; status=1; }
+  fi
   grep -rn "TODO" "$dir" --include=plugin.json --include='*.scm' --include='*.zig' >&2 && { echo "$dir: TODOs left" >&2; status=1; }
   tools/build-grammars.sh "$dir" >/dev/null
   tools/build-wasm.sh "$dir" >/dev/null
@@ -31,10 +36,14 @@ for id in "${changed[@]}"; do
       status=1
     fi
   fi
+  # Each download and the packages `with` it, once per url: sha256 and size.
   while read -r d; do
-    url=$(jq -r .url <<<"$d"); want=$(jq -r .sha256 <<<"$d")
-    got=$(curl -fsSL "$url" | sha256sum | cut -d' ' -f1) || { echo "$dir: $url: can't fetch" >&2; status=1; continue; }
+    url=$(jq -r .url <<<"$d"); want=$(jq -r .sha256 <<<"$d"); size=$(jq -r '.size // empty' <<<"$d")
+    file=$(mktemp)
+    if ! curl -fsSL "$url" -o "$file"; then echo "$dir: $url: can't fetch" >&2; status=1; rm -f "$file"; continue; fi
+    got=$(sha256sum "$file" | cut -d' ' -f1); bytes=$(wc -c <"$file"); rm -f "$file"
     [[ "$got" == "$want" ]] || { echo "$dir: $url: sha256 $got, not $want" >&2; status=1; }
-  done < <(jq -c '.contributes.language_servers // [] | .[] | .download // {} | .[]' "$dir/plugin.json")
+    [[ -z "$size" || "$bytes" == "$size" ]] || { echo "$dir: $url: $bytes bytes, not $size" >&2; status=1; }
+  done < <(jq -c '[.contributes.language_servers // [] | .[] | .download // {} | .[] | ., (.with // [] | .[]) | {url, sha256, size}] | unique_by(.url) | .[]' "$dir/plugin.json")
 done
 exit $status

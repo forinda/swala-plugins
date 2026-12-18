@@ -25,7 +25,9 @@ LICENSE-<what>                each license of what it carries
 queries/*.scm                 a grammar's queries (queries/<grammar>/*.scm with several grammars)
 src/*.zig                     a code plugin's source (src/<name>.zig, built to <name>.wasm)
 themes/*.json                 a theme's light and dark files
-icons/*.svg                   when that kind comes
+icon.svg                      its icon (ICONS.md)
+icons/*.json                  an icon set (Iconify JSON, at most 8 MiB)
+icons/*.svg                   icons as files
 ```
 
 ## The manifest
@@ -38,6 +40,13 @@ icons/*.svg                   when that kind comes
   `{ "repository": "https://github.com/…", "rev": "<a commit's 40-character SHA>", "path": "src" }`. A tag or a
   branch isn't taken: the commit is what's reviewed.
 
+## Icon
+
+Give the plugin an `icon.svg` and `"icon": "icon.svg"` in its manifest: a language's logo from
+[Simple Icons](https://simpleicons.org) when its project's terms allow it, else something drawn for it (themes: a
+swatch of their palette). Paths and shapes only (no text, masks, clip paths, filters, gradients or images), at most
+64 KiB. Say where it comes from in [ICONS.md](ICONS.md). The index points at it as released, with its sha256.
+
 ## Grammars
 
 - Its queries live in the plugin (`queries/highlights.scm`, `queries/injections.scm`), copied from the grammar's
@@ -45,7 +54,10 @@ icons/*.svg                   when that kind comes
   names (`keyword`, `string`, `function`…: swala's README, "Themes") colors best.
 - The grammar's license goes in the plugin, as `LICENSE-<grammar>`.
 - Libraries are built by `tools/build-grammars.sh` for `x86_64-linux` and `aarch64-linux` (glibc 2.31 and later),
-  with `zig cc`. Build and check one locally:
+  with `zig cc` (and GNU coreutils' `timeout` and `stat`), each within 300 seconds (`GRAMMAR_BUILD_BUDGET`), its size and time printed. swala refuses a
+  library over 32 MiB and a plugin over 128 MiB unpacked or 4096 files (`swala --plugin check`, from swala 0.5);
+  the largest grammars fit well (SQL's library 13.6 MB, built in 9 s). A grammar whose generated `parser.c` isn't
+  on its main branch can pin it elsewhere: SQL's is on `gh-pages`. Build and check one locally:
 
   ```sh
   tools/build-grammars.sh plugins/<id>
@@ -98,7 +110,14 @@ Look at the result in swala, light and dark, before sending it. The upstream's l
 ## Language servers
 
 Name a program on `PATH` with an `install_hint`, or a `download` per platform: its URL, sha256 and size. CI fetches
-every download and compares its sha256. Never commit a server's binary.
+every download, and every package `with` it, and compares its sha256 and size. Never commit a server's binary.
+
+A server published on npm runs on swala's own Node.js (`"runtime": "node"`, swala >=0.6.0), never asking for a global
+`npm install`: its tarball as the `download` (`"format": "tar.gz"`), with `"unpack": "all"` and `program` inside the
+package when its script needs the files beside it (pyright's `langserver.index.js`), and other npm packages it needs
+in `with` (typescript-language-server's `typescript`, found through `${download:typescript}` in its `settings`). Keep an
+`install_hint` for systems swala has no Node.js for. The [typescript](plugins/typescript/plugin.json) and
+[python](plugins/python/plugin.json) plugins are the examples.
 
 ## Review
 

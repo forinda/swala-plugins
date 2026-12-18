@@ -42,6 +42,31 @@ Every plugin's latest version, with its archive's URL and sha256, is in
   "url": "https://…/python@1.0.0.tar.gz", "sha256": "…", "size": 123456 } ] }
 ```
 
+## Languages
+
+Each colors its files with a tree-sitter grammar (or lexer rules) and names a language server swala starts for them; a
+server not installed is said in swala with how to get it.
+
+| Plugin | Languages | Files | Language server |
+|---|---|---|---|
+| `bash` | Shell | `.sh`, `.bash`, `.zsh`, `.ksh` | bash-language-server |
+| `c-cpp` | C, C++ | `.c`; `.cpp`, `.cc`, `.cxx`, `.c++`, `.h`, `.hpp`, `.hh`, `.hxx`, `.h++`, `.ipp`, `.tpp`, `.inl` (`.h` as C++) | clangd (`compile_commands.json` in the folder or `build/`) |
+| `csharp` | C# | `.cs`, `.csx` | csharp-ls (needs the .NET SDK) |
+| `css` | CSS | `.css` | vscode-css-language-server |
+| `dotenv` | .env | `.env` | none |
+| `go` | Go, go.mod, go.work | `.go`, `go.mod`, `go.work` | gopls |
+| `html` | HTML | `.html`, `.htm`, `.xhtml` | vscode-html-language-server |
+| `java-kotlin` | Java, Kotlin | `.java`; `.kt`, `.kts` | jdtls, kotlin-language-server (each needs a JDK) |
+| `javascript` | JavaScript | `.js`, `.mjs`, `.cjs`, `.jsx` | typescript-language-server |
+| `markdown` | Markdown | `.md`, `.markdown` (colored by swala itself) | marksman |
+| `php` | PHP | `.php`, `.phtml`, `.php8`, `.phps` (the HTML around it too) | Phpactor (downloaded when it isn't installed; needs PHP) |
+| `python` | Python | `.py`, `.pyi`, `.pyw` | pyright |
+| `ruby` | Ruby | `.rb`, `.rake`, `.gemspec`, `.ru`, `.rbw`, `Gemfile`, `Rakefile`, `Vagrantfile`… | ruby-lsp |
+| `rust` | Rust | `.rs` | rust-analyzer (downloaded when it isn't installed) |
+| `sql` | SQL | `.sql`, `.psql`, `.pgsql`, `.mysql` | sqls (downloaded when it isn't installed, x86_64) |
+| `typescript` | TypeScript | `.ts`, `.mts`, `.cts`, `.tsx` | typescript-language-server |
+| `yaml-toml` | YAML, TOML | `.yaml`, `.yml`; `.toml`, `Cargo.lock`, `uv.lock`, `poetry.lock`, `Pipfile` | Taplo for TOML (downloaded when it isn't installed) |
+
 ## Themes
 
 Each a light and a dark variant, following the desktop's color scheme; pick one in swala's settings window (Ctrl+Comma,
@@ -56,16 +81,34 @@ Theme) or with `"theme": "<plugin>:<name>"` (`"github-theme:dimmed"`) in config.
 | `vscode-theme` | `plus` (Light+ / Dark+), `classic` (Visual Studio), `high-contrast` |
 | `solarized-theme` | `solarized` |
 
+## Icon sets
+
+`vivid-icons` (swala 0.6.1 and later) gives files and folders their icons in the explorer, tabs and lists: 1,148 icons,
+tinted to a look of their own. Files are matched by type (1,345), whole name (1,938), language (193) and path rules
+(`.config/eslintrc`, `.github/workflows/`), folders by name in Material's forms (`src`, `.github`, `__tests__`; 4,096)
+with an open icon each, and some icons have a light-theme variant.
+
+The icons and their mappings are the work of [Material Icon Theme for VS
+Code](https://github.com/material-extensions/vscode-material-icon-theme) by Material Extensions (MIT), one of VS Code's
+most loved extensions. Thank you: without it, swala's explorer would be a lot greyer. Pick it
+in the settings window (Appearance › File icons) or with `"icon_set": "vivid-icons:vivid"`.
+
+`tools/vivid-icons.py <material-icon-theme checkout>` makes the set again (plain Python 3): it reads Material's mappings,
+tints each icon, draws gradients as one color and leaves out clip paths, so every icon is one swala can draw.
+
 ## Layout
 
 ```
 plugins/<id>/plugin.json      the manifest (swala's README, "Plugins", says what's in it)
+plugins/<id>/icon.svg         its icon (ICONS.md), named by plugin.json's "icon"
 plugins/<id>/queries/*.scm    a grammar's queries
 plugins/<id>/LICENSE*         the licenses of what the plugin carries
 plugins/<id>/src/*.zig        a code plugin's source, built to <name>.wasm
 plugins/<id>/themes/*.json    a theme plugin's light and dark files
+plugins/<id>/icons/*.json     an icon set (Iconify JSON)
 SWALA_REF                     the swala commit CI checks plugins with
 tools/new-plugin.sh           starts a plugin in this layout (CONTRIBUTING.md)
+ICONS.md                      where each plugin's icon.svg comes from, and its terms
 tools/                        build, check and package scripts
 ```
 

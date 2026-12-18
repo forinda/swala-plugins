@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "csharp",
+  "name": "C#",
+  "version": "0.1.0",
+  "description": "C#: tree-sitter coloring and csharp-ls.",
+  "publisher": "swala-plugins",
+  "authors": [
+    "The swala-plugins contributors"
+  ],
+  "tags": [
+    "csharp",
+    "dotnet"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/forinda/swala-plugins",
+  "swala": ">=0.3.0",
+  "contributes": {
+    "grammars": [
+      {
+        "name": "csharp",
+        "symbol": "tree_sitter_c_sharp",
+        "names": [
+          "c-sharp",
+          "cs"
+        ],
+        "file_types": [
+          ".cs",
+          ".csx"
+        ],
+        "source": {
+          "repository": "https://github.com/tree-sitter/tree-sitter-c-sharp",
+          "rev": "3db5b2b504ca9d7d2122d7b6867427960285e30b",
+          "path": "src"
+        },
+        "highlights": "queries/highlights.scm",
+        "injections": "queries/injections.scm",
+        "later_wins": true,
+        "lexer": {
+          "line_comments": [
+            "//"
+          ],
+          "quotes": [
+            "\"",
+            "'"
+          ],
+          "numbers": true
+        }
+      }
+    ],
+    "language_servers": [
+      {
+        "name": "csharp-ls",
+        "language": "csharp",
+        "file_types": [
+          ".cs",
+          ".csx"
+        ],
+        "command": [
+          "csharp-ls"
+        ],
+        "install_hint": "csharp-ls needs the .NET SDK: dotnet tool install --global csharp-ls (into ~/.dotnet/tools: have that on PATH)"
+      }
+    ]
+  }
+}

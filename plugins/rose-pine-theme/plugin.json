@@ -2,8 +2,9 @@
   "schema": 1,
   "id": "rose-pine-theme",
   "name": "Rosé Pine",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Rosé Pine: Dawn for light, the main theme or Moon for dark.",
+  "icon": "icon.svg",
   "publisher": "swala-plugins",
   "authors": [
     "Rosé Pine (colors)",
