@@ -42,6 +42,23 @@ Every plugin's latest version, with its archive's URL and sha256, is in
   "url": "https://…/python@1.0.0.tar.gz", "sha256": "…", "size": 123456 } ] }
 ```
 
+## Languages
+
+Each colors its files with a tree-sitter grammar (or lexer rules) and names a language server swala starts for them; a
+server not installed is said in swala with how to get it.
+
+| Plugin | Languages | Files | Language server |
+|---|---|---|---|
+| `bash` | Shell | `.sh`, `.bash`, `.zsh`, `.ksh` | bash-language-server |
+| `c-cpp` | C, C++ | `.c`; `.cpp`, `.cc`, `.cxx`, `.c++`, `.h`, `.hpp`, `.hh`, `.hxx`, `.h++`, `.ipp`, `.tpp`, `.inl` (`.h` as C++) | clangd (`compile_commands.json` in the folder or `build/`) |
+| `css` | CSS | `.css` | vscode-css-language-server |
+| `dotenv` | .env | `.env` | none |
+| `html` | HTML | `.html`, `.htm`, `.xhtml` | vscode-html-language-server |
+| `javascript` | JavaScript | `.js`, `.mjs`, `.cjs`, `.jsx` | typescript-language-server |
+| `markdown` | Markdown | `.md`, `.markdown` (colored by swala itself) | marksman |
+| `python` | Python | `.py`, `.pyi`, `.pyw` | pyright |
+| `typescript` | TypeScript | `.ts`, `.mts`, `.cts`, `.tsx` | typescript-language-server |
+
 ## Themes
 
 Each a light and a dark variant, following the desktop's color scheme; pick one in swala's settings window (Ctrl+Comma,
