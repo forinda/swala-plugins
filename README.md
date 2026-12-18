@@ -53,6 +53,7 @@ server not installed is said in swala with how to get it.
 | `c-cpp` | C, C++ | `.c`; `.cpp`, `.cc`, `.cxx`, `.c++`, `.h`, `.hpp`, `.hh`, `.hxx`, `.h++`, `.ipp`, `.tpp`, `.inl` (`.h` as C++) | clangd (`compile_commands.json` in the folder or `build/`) |
 | `css` | CSS | `.css` | vscode-css-language-server |
 | `dotenv` | .env | `.env` | none |
+| `go` | Go, go.mod, go.work | `.go`, `go.mod`, `go.work` | gopls |
 | `html` | HTML | `.html`, `.htm`, `.xhtml` | vscode-html-language-server |
 | `javascript` | JavaScript | `.js`, `.mjs`, `.cjs`, `.jsx` | typescript-language-server |
 | `markdown` | Markdown | `.md`, `.markdown` (colored by swala itself) | marksman |
