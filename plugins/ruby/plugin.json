@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "id": "ruby",
+  "name": "Ruby",
+  "version": "0.1.0",
+  "description": "Ruby: tree-sitter coloring and ruby-lsp.",
+  "publisher": "swala-plugins",
+  "authors": [
+    "The swala-plugins contributors"
+  ],
+  "tags": [
+    "ruby",
+    "rails"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/forinda/swala-plugins",
+  "swala": ">=0.3.0",
+  "contributes": {
+    "grammars": [
+      {
+        "name": "ruby",
+        "names": [
+          "rb"
+        ],
+        "file_types": [
+          ".rb",
+          ".rake",
+          ".gemspec",
+          ".ru",
+          ".rbw"
+        ],
+        "files": [
+          "Gemfile",
+          "Rakefile",
+          "Guardfile",
+          "Capfile",
+          "Vagrantfile"
+        ],
+        "source": {
+          "repository": "https://github.com/tree-sitter/tree-sitter-ruby",
+          "rev": "71bd32fb7607035768799732addba884a37a6210",
+          "path": "src"
+        },
+        "highlights": "queries/highlights.scm",
+        "later_wins": true,
+        "lexer": {
+          "line_comments": [
+            "#"
+          ],
+          "quotes": [
+            "\"",
+            "'"
+          ],
+          "numbers": true
+        }
+      }
+    ],
+    "language_servers": [
+      {
+        "name": "ruby-lsp",
+        "language": "ruby",
+        "file_types": [
+          ".rb",
+          ".rake",
+          ".gemspec",
+          ".ru",
+          ".rbw"
+        ],
+        "command": [
+          "ruby-lsp"
+        ],
+        "install_hint": "gem install ruby-lsp (Shopify's ruby-lsp; a project with a Gemfile can add it to its development group instead)"
+      }
+    ]
+  }
+}
