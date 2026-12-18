@@ -57,6 +57,7 @@ server not installed is said in swala with how to get it.
 | `javascript` | JavaScript | `.js`, `.mjs`, `.cjs`, `.jsx` | typescript-language-server |
 | `markdown` | Markdown | `.md`, `.markdown` (colored by swala itself) | marksman |
 | `python` | Python | `.py`, `.pyi`, `.pyw` | pyright |
+| `rust` | Rust | `.rs` | rust-analyzer (downloaded when it isn't installed) |
 | `typescript` | TypeScript | `.ts`, `.mts`, `.cts`, `.tsx` | typescript-language-server |
 
 ## Themes
