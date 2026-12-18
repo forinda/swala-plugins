@@ -101,7 +101,14 @@ Look at the result in swala, light and dark, before sending it. The upstream's l
 ## Language servers
 
 Name a program on `PATH` with an `install_hint`, or a `download` per platform: its URL, sha256 and size. CI fetches
-every download and compares its sha256. Never commit a server's binary.
+every download, and every package `with` it, and compares its sha256 and size. Never commit a server's binary.
+
+A server published on npm runs on swala's own Node.js (`"runtime": "node"`, swala >=0.6.0), never asking for a global
+`npm install`: its tarball as the `download` (`"format": "tar.gz"`), with `"unpack": "all"` and `program` inside the
+package when its script needs the files beside it (pyright's `langserver.index.js`), and other npm packages it needs
+in `with` (typescript-language-server's `typescript`, found through `${download:typescript}` in its `settings`). Keep an
+`install_hint` for systems swala has no Node.js for. The [typescript](plugins/typescript/plugin.json) and
+[python](plugins/python/plugin.json) plugins are the examples.
 
 ## Review
 
