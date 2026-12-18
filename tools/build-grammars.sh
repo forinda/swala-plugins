@@ -3,7 +3,7 @@
 # source, for every target swala-plugins ships: x86_64 and aarch64 Linux,
 # glibc 2.31 and later. The libraries land in
 # plugins/<id>/grammars/<name>/<arch>-linux.so, as swala looks for them.
-# Needs git, jq and zig (0.17).
+# Needs git, jq, zig (0.17) and GNU coreutils (timeout, stat).
 set -euo pipefail
 # Only https, whatever a repository URL says (no ext::, no file://).
 export GIT_ALLOW_PROTOCOL=https
@@ -12,6 +12,8 @@ work="$root/.work"
 targets=(x86_64 aarch64)
 # Seconds a grammar's library may take to build, per target.
 budget=${GRAMMAR_BUILD_BUDGET:-300}
+# timeout 0 would mean no deadline: a positive whole number only.
+[[ "$budget" =~ ^[1-9][0-9]*$ ]] || { echo "GRAMMAR_BUILD_BUDGET: $budget isn't a positive whole number of seconds" >&2; exit 1; }
 for dir in "$@"; do
   dir=$(cd "$dir" && pwd)
   # Lexer rules alone (no highlights) have nothing to build.
