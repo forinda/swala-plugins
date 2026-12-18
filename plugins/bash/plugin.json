@@ -2,8 +2,9 @@
   "schema": 1,
   "id": "bash",
   "name": "Shell",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shell scripts (sh, bash, zsh, dash) as Bash: tree-sitter coloring and bash-language-server.",
+  "icon": "icon.svg",
   "publisher": "swala-plugins",
   "authors": [
     "The swala-plugins contributors"

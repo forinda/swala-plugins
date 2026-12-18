@@ -2,8 +2,9 @@
   "schema": 1,
   "id": "python",
   "name": "Python",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Python: tree-sitter coloring and pyright, downloaded and run on swala's Node.js.",
+  "icon": "icon.svg",
   "publisher": "swala-plugins",
   "authors": [
     "The swala-plugins contributors"

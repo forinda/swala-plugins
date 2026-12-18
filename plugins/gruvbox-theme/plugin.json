@@ -2,8 +2,9 @@
   "schema": 1,
   "id": "gruvbox-theme",
   "name": "Gruvbox",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Gruvbox, retro groove colors, light and dark, in medium, hard and soft contrast.",
+  "icon": "icon.svg",
   "publisher": "swala-plugins",
   "authors": [
     "Pavel Pertsev (gruvbox)",

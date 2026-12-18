@@ -2,8 +2,9 @@
   "schema": 1,
   "id": "pets",
   "name": "Pets",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "An ASCII cat in a panel: it walks, naps when left alone, and purrs when clicked.",
+  "icon": "icon.svg",
   "publisher": "swala-plugins",
   "authors": [
     "The swala-plugins contributors"
