@@ -59,6 +59,7 @@ server not installed is said in swala with how to get it.
 | `java-kotlin` | Java, Kotlin | `.java`; `.kt`, `.kts` | jdtls, kotlin-language-server (each needs a JDK) |
 | `javascript` | JavaScript | `.js`, `.mjs`, `.cjs`, `.jsx` | typescript-language-server |
 | `markdown` | Markdown | `.md`, `.markdown` (colored by swala itself) | marksman |
+| `php` | PHP | `.php`, `.phtml`, `.php8`, `.phps` (the HTML around it too) | Phpactor (downloaded when it isn't installed; needs PHP) |
 | `python` | Python | `.py`, `.pyi`, `.pyw` | pyright |
 | `ruby` | Ruby | `.rb`, `.rake`, `.gemspec`, `.ru`, `.rbw`, `Gemfile`, `Rakefile`, `Vagrantfile`… | ruby-lsp |
 | `rust` | Rust | `.rs` | rust-analyzer (downloaded when it isn't installed) |
