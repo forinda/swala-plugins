@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "pets",
   "name": "Pets",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "An ASCII cat in a panel: it walks, naps when left alone, and purrs when clicked.",
   "publisher": "swala-plugins",
   "authors": [
@@ -15,7 +15,7 @@
   ],
   "license": "MIT",
   "homepage": "https://github.com/forinda/swala-plugins",
-  "swala": ">=0.4.0",
+  "swala": ">=0.5.0",
   "contributes": {
     "wasm": {
       "module": "pet.wasm",
@@ -26,6 +26,23 @@
           "title": "Pets"
         }
       ]
+    },
+    "settings": {
+      "title": "Pets",
+      "properties": {
+        "pets.speed": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "default": 5,
+          "description": "Steps the cat takes a second."
+        },
+        "pets.sleepy": {
+          "type": "boolean",
+          "default": true,
+          "description": "Naps when left alone for a while."
+        }
+      }
     }
   }
 }

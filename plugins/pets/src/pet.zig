@@ -1,6 +1,8 @@
 //! An ASCII cat for swala's panel (swala's code plugins, API 1): it walks
 //! along the bottom of the panel, falls asleep after a while alone, wakes
-//! and purrs when clicked. The arrows walk it. Built to pet.wasm:
+//! and purrs when clicked. The arrows walk it. Its settings: `pets.speed`
+//! (steps a second) and `pets.sleepy` (naps when left alone). Built to
+//! pet.wasm:
 //! zig build-exe pet.zig -target wasm32-freestanding -O ReleaseSmall -fno-entry -rdynamic
 
 const swala = struct {
@@ -9,13 +11,17 @@ const swala = struct {
     extern "swala" fn panel_put(panel: u32, col: u32, row: u32, ptr: [*]const u8, len: u32, style: u32) void;
     extern "swala" fn panel_clear(panel: u32) void;
     extern "swala" fn timer(ms: u32) void;
+    extern "swala" fn setting(key_ptr: [*]const u8, key_len: u32, out_ptr: [*]u8, out_cap: u32) i32;
 };
 
 const Style = enum(u32) { text, muted, accent, err, warning, success };
 const Mode = enum { walk, sleep, happy };
 
 const width = 7;
-const step_ms = 200;
+/// Steps a second, from `pets.speed`.
+var speed: u32 = 5;
+/// Naps when left alone, from `pets.sleepy`.
+var sleepy = true;
 const nap_ms = 600;
 /// Alone this long, it falls asleep.
 const sleepy_ms = 20_000;
@@ -29,17 +35,44 @@ var now_ms: i64 = 0;
 /// When it was last clicked, steered, or woke.
 var since_ms: i64 = 0;
 
+fn stepMs() u32 {
+    return 1000 / speed;
+}
+
+/// Its settings read again, as JSON (`true`, `7`).
+fn readSettings() void {
+    var buf: [16]u8 = undefined;
+    const k_sleepy = "pets.sleepy";
+    const n = swala.setting(k_sleepy, k_sleepy.len, &buf, buf.len);
+    if (n > 0 and n <= buf.len) sleepy = buf[0] == 't';
+    const k_speed = "pets.speed";
+    const m = swala.setting(k_speed, k_speed.len, &buf, buf.len);
+    if (m > 0 and m <= buf.len) {
+        var v: u32 = 0;
+        for (buf[0..@intCast(m)]) |c| if (c >= '0' and c <= '9') {
+            v = v *| 10 +| (c - '0');
+        };
+        speed = @max(1, @min(v, 10));
+    }
+    if (!sleepy and mode == .sleep) mode = .walk;
+}
+
 export fn init(api: u32) i32 {
     if (api != 1) return 1;
-    swala.timer(step_ms);
+    readSettings();
+    swala.timer(stepMs());
     return 0;
+}
+
+export fn settings_changed() void {
+    readSettings();
 }
 
 export fn tick(now: i64) void {
     now_ms = now;
     const cols = swala.panel_cols(0);
     switch (mode) {
-        .walk => if (now - since_ms >= sleepy_ms) {
+        .walk => if (sleepy and now - since_ms >= sleepy_ms) {
             mode = .sleep;
         } else if (cols >= width) {
             const last = cols - width;
@@ -54,7 +87,7 @@ export fn tick(now: i64) void {
     }
     frame +%= 1;
     draw();
-    swala.timer(if (mode == .sleep) nap_ms else step_ms);
+    swala.timer(if (mode == .sleep) nap_ms else stepMs());
 }
 
 /// The arrows walk it; the rest aren't the cat's.
