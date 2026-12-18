@@ -64,6 +64,7 @@ server not installed is said in swala with how to get it.
 | `ruby` | Ruby | `.rb`, `.rake`, `.gemspec`, `.ru`, `.rbw`, `Gemfile`, `Rakefile`, `Vagrantfile`… | ruby-lsp |
 | `rust` | Rust | `.rs` | rust-analyzer (downloaded when it isn't installed) |
 | `typescript` | TypeScript | `.ts`, `.mts`, `.cts`, `.tsx` | typescript-language-server |
+| `yaml-toml` | YAML, TOML | `.yaml`, `.yml`; `.toml`, `Cargo.lock`, `uv.lock`, `poetry.lock`, `Pipfile` | Taplo for TOML (downloaded when it isn't installed) |
 
 ## Themes
 
