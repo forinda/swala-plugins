@@ -45,7 +45,10 @@ icons/*.svg                   when that kind comes
   names (`keyword`, `string`, `function`…: swala's README, "Themes") colors best.
 - The grammar's license goes in the plugin, as `LICENSE-<grammar>`.
 - Libraries are built by `tools/build-grammars.sh` for `x86_64-linux` and `aarch64-linux` (glibc 2.31 and later),
-  with `zig cc`. Build and check one locally:
+  with `zig cc`, each within 300 seconds (`GRAMMAR_BUILD_BUDGET`), its size and time printed. swala refuses a
+  library over 32 MiB and a plugin over 128 MiB unpacked or 4096 files (`swala --plugin check`, from swala 0.5);
+  the largest grammars fit well (SQL's library 13.6 MB, built in 9 s). A grammar whose generated `parser.c` isn't
+  on its main branch can pin it elsewhere: SQL's is on `gh-pages`. Build and check one locally:
 
   ```sh
   tools/build-grammars.sh plugins/<id>

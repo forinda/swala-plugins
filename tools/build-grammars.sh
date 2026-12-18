@@ -10,6 +10,8 @@ export GIT_ALLOW_PROTOCOL=https
 root=$(cd "$(dirname "$0")/.." && pwd)
 work="$root/.work"
 targets=(x86_64 aarch64)
+# Seconds a grammar's library may take to build, per target.
+budget=${GRAMMAR_BUILD_BUDGET:-300}
 for dir in "$@"; do
   dir=$(cd "$dir" && pwd)
   # Lexer rules alone (no highlights) have nothing to build.
@@ -36,7 +38,14 @@ for dir in "$@"; do
     mkdir -p "$dir/grammars/$name"
     for arch in "${targets[@]}"; do
       out="$dir/grammars/$name/$arch-linux.so"
-      zig cc -target "$arch-linux-gnu.2.31" -shared -fPIC -O2 -std=c11 -I "$src/$sub" -o "$out" "${files[@]}"
+      # A budget per build (swala#318): the largest grammars (SQL's 45 MB
+      # parser.c) build in under 10 s; one past it is refused.
+      start=$SECONDS
+      if ! timeout "$budget" zig cc -target "$arch-linux-gnu.2.31" -shared -fPIC -O2 -std=c11 -I "$src/$sub" -o "$out" "${files[@]}"; then
+        echo "$dir: grammar $name for $arch: not built within ${budget}s, or failed" >&2
+        exit 1
+      fi
+      echo "$out: $(( $(stat -c %s "$out") / 1024 )) KiB in $(( SECONDS - start ))s" >&2
       echo "$out"
     done
   done
