@@ -25,7 +25,9 @@ LICENSE-<what>                each license of what it carries
 queries/*.scm                 a grammar's queries (queries/<grammar>/*.scm with several grammars)
 src/*.zig                     a code plugin's source (src/<name>.zig, built to <name>.wasm)
 themes/*.json                 a theme's light and dark files
-icons/*.svg                   when that kind comes
+icon.svg                      its icon (ICONS.md)
+icons/*.json                  an icon set (Iconify JSON, at most 8 MiB)
+icons/*.svg                   icons as files
 ```
 
 ## The manifest
