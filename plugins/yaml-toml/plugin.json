@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "id": "yaml-toml",
+  "name": "YAML and TOML",
+  "version": "0.1.0",
+  "description": "YAML and TOML: tree-sitter coloring, and Taplo for TOML, downloaded when it isn't installed.",
+  "publisher": "swala-plugins",
+  "authors": [
+    "The swala-plugins contributors"
+  ],
+  "tags": [
+    "yaml",
+    "toml",
+    "config"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/forinda/swala-plugins",
+  "swala": ">=0.3.0",
+  "contributes": {
+    "grammars": [
+      {
+        "name": "yaml",
+        "names": [
+          "yml"
+        ],
+        "file_types": [
+          ".yaml",
+          ".yml"
+        ],
+        "files": [
+          ".clang-format",
+          ".clangd"
+        ],
+        "source": {
+          "repository": "https://github.com/tree-sitter-grammars/tree-sitter-yaml",
+          "rev": "7708026449bed86239b1cd5bce6e3c34dbca6415",
+          "path": "src"
+        },
+        "highlights": "queries/yaml/highlights.scm",
+        "later_wins": true,
+        "lexer": {
+          "line_comments": [
+            "#"
+          ],
+          "quotes": [
+            "\"",
+            "'"
+          ],
+          "numbers": true
+        }
+      },
+      {
+        "name": "toml",
+        "file_types": [
+          ".toml"
+        ],
+        "files": [
+          "Cargo.lock",
+          "uv.lock",
+          "poetry.lock",
+          "Pipfile"
+        ],
+        "source": {
+          "repository": "https://github.com/tree-sitter-grammars/tree-sitter-toml",
+          "rev": "64b56832c2cffe41758f28e05c756a3a98d16f41",
+          "path": "src"
+        },
+        "highlights": "queries/toml/highlights.scm",
+        "later_wins": true,
+        "lexer": {
+          "line_comments": [
+            "#"
+          ],
+          "quotes": [
+            "\"",
+            "'"
+          ],
+          "numbers": true
+        }
+      }
+    ],
+    "language_servers": [
+      {
+        "name": "taplo",
+        "language": "toml",
+        "file_types": [
+          ".toml"
+        ],
+        "command": [
+          "taplo",
+          "lsp",
+          "stdio"
+        ],
+        "install_hint": "Taplo: cargo install taplo-cli --features lsp, or its release from github.com/tamasfe/taplo",
+        "download": {
+          "linux-x86_64": {
+            "url": "https://github.com/tamasfe/taplo/releases/download/0.10.0/taplo-linux-x86_64.gz",
+            "sha256": "8fe196b894ccf9072f98d4e1013a180306e17d244830b03986ee5e8eabeb6156",
+            "size": 5116068,
+            "format": "gz"
+          },
+          "linux-aarch64": {
+            "url": "https://github.com/tamasfe/taplo/releases/download/0.10.0/taplo-linux-aarch64.gz",
+            "sha256": "033681d01eec8376c3fd38fa3703c79316f5e14bb013d859943b60a07bccdcc3",
+            "size": 4631779,
+            "format": "gz"
+          }
+        }
+      }
+    ]
+  }
+}
