@@ -29,7 +29,8 @@ import sys
 UPSTREAM = "https://github.com/material-extensions/vscode-material-icon-theme"
 MAX_ENTRIES = 4096
 MAX_GLOBS = 1024
-MAX_MANIFEST = 256 * 1024  # plugin.max_manifest
+FOLDER_FORMS = [("", ""), (".", ""), ("_", ""), ("__", "__"), ("-", "")]
+MAX_MANIFEST = 2 * 1024 * 1024  # plugin.max_manifest (swala 0.6.1)
 PREFIX = "vivid"
 
 # Languages and tools most people open first: their icons win a place in
@@ -172,6 +173,9 @@ def main(material):
         globs.append({"glob": pattern, "icon": icon} | ({"kind": kind} if kind else {}))
         used.add(icon)
 
+    # What VS Code tells by a language id swala hasn't: GitHub's workflows.
+    for g in ("*.yml", "*.yaml"):
+        rule(".github/workflows/" + g, "github-actions-workflow", "file")
     for e in files:
         for ext in e.get("fileExtensions", []):
             key = "." + ext.lower()
@@ -190,17 +194,20 @@ def main(material):
                 rule(f".config/{name}rc", e["name"], "file")
                 rule(f".config/{name}rc.*", e["name"], "file")
     folder_map, open_map = {}, {}
-    for e in folders["icons"]:
-        if not usable(e):
-            continue
-        for n in e.get("folderNames", []):
-            key = n.lower()
-            if "/" in key:
-                rule(n + "/", e["name"])
-            elif key not in folder_map and len(folder_map) < MAX_ENTRIES:
-                folder_map[key] = e["name"]
-                open_map[key] = e["name"] + "-open"
-                used.add(e["name"])
+    # Material's forms of each folder name (folderGenerator.ts,
+    # extendFolderNames), all names in one form before the next.
+    for pre, post in FOLDER_FORMS:
+        for e in folders["icons"]:
+            if not usable(e):
+                continue
+            for n in e.get("folderNames", []):
+                key = (pre + n + post).lower()
+                if "/" in key:
+                    rule(pre + n + post + "/", e["name"])
+                elif key not in folder_map and len(folder_map) < MAX_ENTRIES:
+                    folder_map[key] = e["name"]
+                    open_map[key] = e["name"] + "-open"
+                    used.add(e["name"])
     used |= {"document", "folder-base"}
 
     # Languages by swala's names (VS Code's ids, mostly the same).
@@ -250,7 +257,7 @@ def main(material):
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugins", "vivid-icons")
     os.makedirs(os.path.join(root, "icons"), exist_ok=True)
     with open(os.path.join(root, "icons", PREFIX + ".json"), "w") as out:
-        json.dump({"prefix": PREFIX, "info": {"name": "Vivid", "license": {"title": "MIT"}, "author": {"name": "Material Extensions; tinted for swala"}}, "icons": icons}, out, separators=(",", ":"), sort_keys=True)
+        json.dump({"prefix": PREFIX, "info": {"name": "Vivid", "license": {"title": "MIT"}, "author": {"name": "Material Icon Theme for VS Code, by Material Extensions; tinted for swala", "url": "https://github.com/material-extensions/vscode-material-icon-theme"}}, "icons": icons}, out, separators=(",", ":"), sort_keys=True)
         out.write("\n")
     manifest_path = os.path.join(root, "plugin.json")
     manifest = json.load(open(manifest_path))
