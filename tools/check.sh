@@ -15,7 +15,7 @@ for id in "${changed[@]}"; do
   # The layout tools/new-plugin.sh makes, and nothing else.
   while read -r f; do
     case $f in
-      plugin.json|README.md|LICENSE*|icon.svg|queries/*.scm|queries/*/*.scm|themes/*.json|icons/*.svg|src/*.zig) ;;
+      plugin.json|README.md|LICENSE*|icon.svg|queries/*.scm|queries/*/*.scm|themes/*.json|icons/*.json|icons/*.svg|src/*.zig) ;;
       *) echo "$dir/$f: not part of a plugin's layout (CONTRIBUTING.md)" >&2; status=1 ;;
     esac
   done < <(git ls-files -- "$dir" | sed "s|^$dir/||")

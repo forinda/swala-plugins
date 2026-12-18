@@ -56,6 +56,21 @@ Theme) or with `"theme": "<plugin>:<name>"` (`"github-theme:dimmed"`) in config.
 | `vscode-theme` | `plus` (Light+ / Dark+), `classic` (Visual Studio), `high-contrast` |
 | `solarized-theme` | `solarized` |
 
+## Icon sets
+
+`vivid-icons` (swala 0.6.1 and later) gives files and folders their icons in the explorer, tabs and lists: 1,148 icons,
+tinted to a look of their own. Files are matched by type (1,345), whole name (1,938), language (193) and path rules
+(`.config/eslintrc`, `.github/workflows/`), folders by name in Material's forms (`src`, `.github`, `__tests__`; 4,096)
+with an open icon each, and some icons have a light-theme variant.
+
+The icons and their mappings are the work of [Material Icon Theme for VS
+Code](https://github.com/material-extensions/vscode-material-icon-theme) by Material Extensions (MIT), one of VS Code's
+most loved extensions. Thank you: without it, swala's explorer would be a lot greyer. Pick it
+in the settings window (Appearance › File icons) or with `"icon_set": "vivid-icons:vivid"`.
+
+`tools/vivid-icons.py <material-icon-theme checkout>` makes the set again (plain Python 3): it reads Material's mappings,
+tints each icon, draws gradients as one color and leaves out clip paths, so every icon is one swala can draw.
+
 ## Layout
 
 ```
@@ -65,6 +80,7 @@ plugins/<id>/queries/*.scm    a grammar's queries
 plugins/<id>/LICENSE*         the licenses of what the plugin carries
 plugins/<id>/src/*.zig        a code plugin's source, built to <name>.wasm
 plugins/<id>/themes/*.json    a theme plugin's light and dark files
+plugins/<id>/icons/*.json     an icon set (Iconify JSON)
 SWALA_REF                     the swala commit CI checks plugins with
 tools/new-plugin.sh           starts a plugin in this layout (CONTRIBUTING.md)
 ICONS.md                      where each plugin's icon.svg comes from, and its terms

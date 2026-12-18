@@ -19,7 +19,9 @@ project's terms below allow. A plugin for a language never suggests that the lan
 
 The themes' icons are swatches drawn for this repository: their dark variant's background with its keyword, function
 and string colors, and a corner of their light variant's. Pets' icon is a cat drawn for it. All three are under this
-repository's MIT license.
+repository's MIT license. Vivid icons' is four of its own icons, from [Material Icon Theme for VS
+Code](https://github.com/material-extensions/vscode-material-icon-theme) by Material Extensions (MIT, tinted; its
+`LICENSE-material-icon-theme`).
 
 An icon is an SVG swala can draw: paths and shapes, no text, masks, clip paths, filters, gradients or images, at
 most 64 KiB (`swala --plugin check` says when it can't).
