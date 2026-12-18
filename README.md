@@ -51,6 +51,7 @@ server not installed is said in swala with how to get it.
 |---|---|---|---|
 | `bash` | Shell | `.sh`, `.bash`, `.zsh`, `.ksh` | bash-language-server |
 | `c-cpp` | C, C++ | `.c`; `.cpp`, `.cc`, `.cxx`, `.c++`, `.h`, `.hpp`, `.hh`, `.hxx`, `.h++`, `.ipp`, `.tpp`, `.inl` (`.h` as C++) | clangd (`compile_commands.json` in the folder or `build/`) |
+| `csharp` | C# | `.cs`, `.csx` | csharp-ls (needs the .NET SDK) |
 | `css` | CSS | `.css` | vscode-css-language-server |
 | `dotenv` | .env | `.env` | none |
 | `go` | Go, go.mod, go.work | `.go`, `go.mod`, `go.work` | gopls |
