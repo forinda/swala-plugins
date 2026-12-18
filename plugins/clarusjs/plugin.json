@@ -2,8 +2,9 @@
   "schema": 1,
   "id": "clarusjs",
   "name": "clarusjs",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "clarusjs .tscl templates: HTML tree-sitter coloring (scripts in TypeScript, styles in CSS, with those plugins installed) and the clarusjs language server, clarusjs-ls.",
+  "icon": "icon.svg",
   "publisher": "swala-plugins",
   "authors": [
     "The swala-plugins contributors"
@@ -15,7 +16,7 @@
   ],
   "license": "MIT",
   "homepage": "https://github.com/forinda/swala-plugins",
-  "swala": ">=0.3.0",
+  "swala": ">=0.6.0",
   "contributes": {
     "grammars": [
       {
@@ -50,7 +51,26 @@
           "clarusjs-ls",
           "--stdio"
         ],
-        "install_hint": "npm i -g @clarusjs/language-server"
+        "install_hint": "Node.js 22.12 or later is needed: install it, then npm install -g @clarusjs/language-server",
+        "runtime": "node",
+        "download": {
+          "linux-x86_64": {
+            "url": "https://registry.npmjs.org/@clarusjs/language-server/-/language-server-0.9.0.tgz",
+            "sha256": "5be27c5018cbbb77d41b01b585da5ed7c9c44d917359ecca787fc435df88cd09",
+            "size": 619785,
+            "format": "tar.gz",
+            "unpack": "all",
+            "program": "bin/clarusjs-ls.js"
+          },
+          "linux-aarch64": {
+            "url": "https://registry.npmjs.org/@clarusjs/language-server/-/language-server-0.9.0.tgz",
+            "sha256": "5be27c5018cbbb77d41b01b585da5ed7c9c44d917359ecca787fc435df88cd09",
+            "size": 619785,
+            "format": "tar.gz",
+            "unpack": "all",
+            "program": "bin/clarusjs-ls.js"
+          }
+        }
       }
     ]
   }
