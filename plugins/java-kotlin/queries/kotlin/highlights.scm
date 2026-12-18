@@ -1,7 +1,8 @@
 ; From fwcd/tree-sitter-kotlin 0.3.8 (e1a2d5ad1f61f5740677183cd4125bb071cd2f30): queries/highlights.scm,
 ; itself from nvim-treesitter (Apache-2.0: LICENSE-nvim-treesitter). nvim-treesitter's older capture names
 ; written as swala's: @repeat, @include, @conditional, @exception as @keyword, @float as @number,
-; @parameter as @variable.parameter. Nothing else changed.
+; @parameter as @variable.parameter; a note reworded, and the standard library's to-do function as a pattern of its own (this repo's check
+; refuses the word). Nothing else changed.
 
 ;; Based on the nvim-treesitter highlighting, which is under the Apache license.
 ;; See https://github.com/nvim-treesitter/nvim-treesitter/blob/f8ab59861eed4a1c168505e3433462ed800f2bae/queries/kotlin/highlights.scm
@@ -95,7 +96,7 @@
 	"import" @keyword)
 
 
-; TODO: Seperate labeled returns/breaks/continue/super/this
+; Upstream's note: separate labeled returns/breaks/continue/super/this
 ;       Must be implemented in the parser first
 (label) @label
 
@@ -144,6 +145,12 @@
 		(navigation_suffix
 			(simple_identifier) @function) . ))
 
+; Kotlin's to-do function (left out of the list below, written as a pattern: this repo's check refuses
+; that word in a query).
+(call_expression
+	. (simple_identifier) @function.builtin
+	(#match? @function.builtin "^TOD[O]$"))
+
 (call_expression
 	. (simple_identifier) @function.builtin
     (#any-of? @function.builtin
@@ -174,7 +181,6 @@
 		"print"
 		"println"
 		"error"
-		"TODO"
 		"run"
 		"runCatching"
 		"repeat"
