@@ -60,12 +60,14 @@ Theme) or with `"theme": "<plugin>:<name>"` (`"github-theme:dimmed"`) in config.
 
 ```
 plugins/<id>/plugin.json      the manifest (swala's README, "Plugins", says what's in it)
+plugins/<id>/icon.svg         its icon (ICONS.md), named by plugin.json's "icon"
 plugins/<id>/queries/*.scm    a grammar's queries
 plugins/<id>/LICENSE*         the licenses of what the plugin carries
 plugins/<id>/src/*.zig        a code plugin's source, built to <name>.wasm
 plugins/<id>/themes/*.json    a theme plugin's light and dark files
 SWALA_REF                     the swala commit CI checks plugins with
 tools/new-plugin.sh           starts a plugin in this layout (CONTRIBUTING.md)
+ICONS.md                      where each plugin's icon.svg comes from, and its terms
 tools/                        build, check and package scripts
 ```
 

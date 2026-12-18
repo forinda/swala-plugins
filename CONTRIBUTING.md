@@ -38,6 +38,13 @@ icons/*.svg                   when that kind comes
   `{ "repository": "https://github.com/…", "rev": "<a commit's 40-character SHA>", "path": "src" }`. A tag or a
   branch isn't taken: the commit is what's reviewed.
 
+## Icon
+
+Give the plugin an `icon.svg` and `"icon": "icon.svg"` in its manifest: a language's logo from
+[Simple Icons](https://simpleicons.org) when its project's terms allow it, else something drawn for it (themes: a
+swatch of their palette). Paths and shapes only (no text, masks, clip paths, filters, gradients or images), at most
+64 KiB. Say where it comes from in [ICONS.md](ICONS.md). The index points at it as released, with its sha256.
+
 ## Grammars
 
 - Its queries live in the plugin (`queries/highlights.scm`, `queries/injections.scm`), copied from the grammar's

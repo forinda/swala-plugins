@@ -15,10 +15,15 @@ for id in "${changed[@]}"; do
   # The layout tools/new-plugin.sh makes, and nothing else.
   while read -r f; do
     case $f in
-      plugin.json|README.md|LICENSE*|queries/*.scm|queries/*/*.scm|themes/*.json|icons/*.svg|src/*.zig) ;;
+      plugin.json|README.md|LICENSE*|icon.svg|queries/*.scm|queries/*/*.scm|themes/*.json|icons/*.svg|src/*.zig) ;;
       *) echo "$dir/$f: not part of a plugin's layout (CONTRIBUTING.md)" >&2; status=1 ;;
     esac
   done < <(git ls-files -- "$dir" | sed "s|^$dir/||")
+  # Its icon (swala reads at most 64 KiB), named in plugin.json when there.
+  if [[ -f "$dir/icon.svg" ]]; then
+    (( $(wc -c <"$dir/icon.svg") <= 65536 )) || { echo "$dir/icon.svg: over 64 KiB" >&2; status=1; }
+    [[ $(jq -r '.icon // ""' "$dir/plugin.json") == "icon.svg" ]] || { echo "$dir/plugin.json: \"icon\": \"icon.svg\" missing" >&2; status=1; }
+  fi
   grep -rn "TODO" "$dir" --include=plugin.json --include='*.scm' --include='*.zig' >&2 && { echo "$dir: TODOs left" >&2; status=1; }
   tools/build-grammars.sh "$dir" >/dev/null
   tools/build-wasm.sh "$dir" >/dev/null
