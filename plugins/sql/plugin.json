@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "id": "sql",
+  "name": "SQL",
+  "version": "0.1.0",
+  "description": "SQL: tree-sitter coloring and sqls, downloaded when it isn't installed (x86_64).",
+  "publisher": "swala-plugins",
+  "authors": [
+    "The swala-plugins contributors"
+  ],
+  "tags": [
+    "sql",
+    "database"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/forinda/swala-plugins",
+  "swala": ">=0.3.0",
+  "contributes": {
+    "grammars": [
+      {
+        "name": "sql",
+        "names": [
+          "postgres",
+          "postgresql",
+          "mysql",
+          "sqlite",
+          "pgsql"
+        ],
+        "file_types": [
+          ".sql",
+          ".psql",
+          ".pgsql",
+          ".mysql"
+        ],
+        "source": {
+          "repository": "https://github.com/DerekStride/tree-sitter-sql",
+          "rev": "2d088525f3f986108d969dab526a0d7129281e24",
+          "path": "src"
+        },
+        "highlights": "queries/highlights.scm",
+        "later_wins": true,
+        "lexer": {
+          "line_comments": [
+            "--"
+          ],
+          "quotes": [
+            "'",
+            "\""
+          ],
+          "numbers": true
+        }
+      }
+    ],
+    "language_servers": [
+      {
+        "name": "sqls",
+        "language": "sql",
+        "file_types": [
+          ".sql",
+          ".psql",
+          ".pgsql",
+          ".mysql"
+        ],
+        "command": [
+          "sqls"
+        ],
+        "install_hint": "go install github.com/sqls-server/sqls@latest; it reads its connections from ~/.config/sqls/config.yml",
+        "download": {
+          "linux-x86_64": {
+            "url": "https://github.com/sqls-server/sqls/releases/download/v0.2.48/sqls-linux-0.2.48.zip",
+            "sha256": "30047b92c41658c821b7803d2c2a3a1ce4e17ee769ceff6f24bb9e3daaf5d4dc",
+            "size": 10736904,
+            "format": "zip",
+            "program": "sqls"
+          }
+        }
+      }
+    ]
+  }
+}
