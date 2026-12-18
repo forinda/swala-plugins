@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "id": "java-kotlin",
+  "name": "Java and Kotlin",
+  "version": "0.1.0",
+  "description": "Java and Kotlin: tree-sitter coloring, jdtls and kotlin-language-server.",
+  "publisher": "swala-plugins",
+  "authors": [
+    "The swala-plugins contributors"
+  ],
+  "tags": [
+    "java",
+    "kotlin",
+    "jvm"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/forinda/swala-plugins",
+  "swala": ">=0.3.0",
+  "contributes": {
+    "grammars": [
+      {
+        "name": "java",
+        "file_types": [
+          ".java"
+        ],
+        "source": {
+          "repository": "https://github.com/tree-sitter/tree-sitter-java",
+          "rev": "94703d5a6bed02b98e438d7cad1136c01a60ba2c",
+          "path": "src"
+        },
+        "highlights": "queries/java/highlights.scm",
+        "later_wins": true,
+        "lexer": {
+          "line_comments": [
+            "//"
+          ],
+          "quotes": [
+            "\"",
+            "'"
+          ],
+          "numbers": true
+        }
+      },
+      {
+        "name": "kotlin",
+        "names": [
+          "kt",
+          "kts"
+        ],
+        "file_types": [
+          ".kt",
+          ".kts"
+        ],
+        "source": {
+          "repository": "https://github.com/fwcd/tree-sitter-kotlin",
+          "rev": "e1a2d5ad1f61f5740677183cd4125bb071cd2f30",
+          "path": "src"
+        },
+        "highlights": "queries/kotlin/highlights.scm",
+        "later_wins": true,
+        "lexer": {
+          "line_comments": [
+            "//"
+          ],
+          "quotes": [
+            "\"",
+            "'"
+          ],
+          "numbers": true
+        }
+      }
+    ],
+    "language_servers": [
+      {
+        "name": "jdtls",
+        "language": "java",
+        "file_types": [
+          ".java"
+        ],
+        "command": [
+          "jdtls"
+        ],
+        "install_hint": "jdtls needs a JDK 21 or later: your distribution's jdtls package, or Eclipse JDT LS's release with its bin/ on PATH"
+      },
+      {
+        "name": "kotlin-language-server",
+        "language": "kotlin",
+        "file_types": [
+          ".kt",
+          ".kts"
+        ],
+        "command": [
+          "kotlin-language-server"
+        ],
+        "install_hint": "kotlin-language-server needs a JDK 11 or later: its release from github.com/fwcd/kotlin-language-server, bin/ on PATH"
+      }
+    ]
+  }
+}

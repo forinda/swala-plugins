@@ -55,6 +55,7 @@ server not installed is said in swala with how to get it.
 | `dotenv` | .env | `.env` | none |
 | `go` | Go, go.mod, go.work | `.go`, `go.mod`, `go.work` | gopls |
 | `html` | HTML | `.html`, `.htm`, `.xhtml` | vscode-html-language-server |
+| `java-kotlin` | Java, Kotlin | `.java`; `.kt`, `.kts` | jdtls, kotlin-language-server (each needs a JDK) |
 | `javascript` | JavaScript | `.js`, `.mjs`, `.cjs`, `.jsx` | typescript-language-server |
 | `markdown` | Markdown | `.md`, `.markdown` (colored by swala itself) | marksman |
 | `python` | Python | `.py`, `.pyi`, `.pyw` | pyright |
