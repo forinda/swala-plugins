@@ -2,8 +2,9 @@
   "schema": 1,
   "id": "python",
   "name": "Python",
-  "version": "0.1.0",
-  "description": "Python: tree-sitter coloring and pyright.",
+  "version": "0.2.1",
+  "description": "Python: tree-sitter coloring and pyright, downloaded and run on swala's Node.js.",
+  "icon": "icon.svg",
   "publisher": "swala-plugins",
   "authors": [
     "The swala-plugins contributors"
@@ -13,7 +14,7 @@
   ],
   "license": "MIT",
   "homepage": "https://github.com/forinda/swala-plugins",
-  "swala": ">=0.3.0",
+  "swala": ">=0.6.0",
   "contributes": {
     "grammars": [
       {
@@ -62,7 +63,26 @@
           "pyright-langserver",
           "--stdio"
         ],
-        "install_hint": "npm i -g pyright"
+        "install_hint": "Node.js 14 or later is needed: install it, then npm install -g pyright",
+        "runtime": "node",
+        "download": {
+          "linux-x86_64": {
+            "url": "https://registry.npmjs.org/pyright/-/pyright-1.1.414.tgz",
+            "sha256": "bf5f473f6167c0d14175492c3263d783b4489a6956e1c06c18e15228e3a3fa42",
+            "size": 4226827,
+            "format": "tar.gz",
+            "unpack": "all",
+            "program": "langserver.index.js"
+          },
+          "linux-aarch64": {
+            "url": "https://registry.npmjs.org/pyright/-/pyright-1.1.414.tgz",
+            "sha256": "bf5f473f6167c0d14175492c3263d783b4489a6956e1c06c18e15228e3a3fa42",
+            "size": 4226827,
+            "format": "tar.gz",
+            "unpack": "all",
+            "program": "langserver.index.js"
+          }
+        }
       }
     ]
   }

@@ -30,16 +30,23 @@ for dir in plugins/*/; do
     tools/build-wasm.sh "$dir" >/dev/null
     tar -C plugins --sort=name --owner=0 --group=0 --numeric-owner --mtime='2026-01-01' -czf "$archive" "$id"
     tools/notes.sh "$id" "$tag" >out/notes.md
-    gh release create "$tag" -R "$repo" --title "$id $version" --notes-file out/notes.md "$archive"
+    # Tagged at the commit the archive was made from: the icon's URL below
+    # reads the tag, so it must hold these bytes even if main moved since.
+    gh release create "$tag" -R "$repo" --target "$(git rev-parse HEAD)" --title "$id $version" --notes-file out/notes.md "$archive"
   fi
   sha=$(sha256sum "$archive" | cut -d' ' -f1); size=$(stat -c %s "$archive")
-  entries+=("$(jq -c --arg url "https://github.com/$repo/releases/download/$tag/$tag.tar.gz" --arg sha "$sha" --argjson size "$size" '{
+  # Its icon as released (in the archive), fetched by swala from the tag.
+  icon=null
+  if name=$(jq -er '.icon // empty' "$m") && isha=$(tar -xzOf "$archive" "$id/$name" 2>/dev/null | sha256sum | cut -d' ' -f1) && tar -tzf "$archive" "$id/$name" >/dev/null 2>&1; then
+    icon=$(jq -cn --arg url "https://raw.githubusercontent.com/$repo/$tag/plugins/$id/$name" --arg sha "$isha" '{url: $url, sha256: $sha}')
+  fi
+  entries+=("$(jq -c --arg url "https://github.com/$repo/releases/download/$tag/$tag.tar.gz" --arg sha "$sha" --argjson size "$size" --argjson icon "$icon" '{
     id, version, name, description, publisher, authors, tags, swala,
     kinds: (.contributes // {} | keys),
     languages: [.contributes.grammars // [] | .[] | .name] + [.contributes.language_servers // [] | .[] | .language] | unique,
     file_types: [(.contributes.grammars // [] | .[] | .file_types // [] | .[]), (.contributes.language_servers // [] | .[] | .file_types // [] | .[]), (.contributes.file_types // {} | keys[])] | unique,
     files: [.contributes.grammars // [] | .[] | .files // [] | .[]] | unique,
-    url: $url, sha256: $sha, size: $size }' "$m")")
+    url: $url, sha256: $sha, size: $size } + (if $icon then {icon: $icon} else {} end)' "$m")")
 done
 { [[ ${#entries[@]} -gt 0 ]] && printf '%s\n' "${entries[@]}"; true; } | jq -s '{ schema: 1, plugins: . }' > out/index.json
 gh release view index -R "$repo" >/dev/null 2>&1 || gh release create index -R "$repo" --title "Plugin index" --notes "index.json: every plugin's latest version." --latest=false

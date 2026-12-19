@@ -25,7 +25,9 @@ LICENSE-<what>                each license of what it carries
 queries/*.scm                 a grammar's queries (queries/<grammar>/*.scm with several grammars)
 src/*.zig                     a code plugin's source (src/<name>.zig, built to <name>.wasm)
 themes/*.json                 a theme's light and dark files
-icons/*.svg                   when that kind comes
+icon.svg                      its icon (ICONS.md)
+icons/*.json                  an icon set (Iconify JSON, at most 8 MiB)
+icons/*.svg                   icons as files
 ```
 
 ## The manifest
@@ -37,6 +39,13 @@ icons/*.svg                   when that kind comes
 - Each grammar's `source`, where CI builds it from:
   `{ "repository": "https://github.com/…", "rev": "<a commit's 40-character SHA>", "path": "src" }`. A tag or a
   branch isn't taken: the commit is what's reviewed.
+
+## Icon
+
+Give the plugin an `icon.svg` and `"icon": "icon.svg"` in its manifest: a language's logo from
+[Simple Icons](https://simpleicons.org) when its project's terms allow it, else something drawn for it (themes: a
+swatch of their palette). Paths and shapes only (no text, masks, clip paths, filters, gradients or images), at most
+64 KiB. Say where it comes from in [ICONS.md](ICONS.md). The index points at it as released, with its sha256.
 
 ## Grammars
 
@@ -101,7 +110,14 @@ Look at the result in swala, light and dark, before sending it. The upstream's l
 ## Language servers
 
 Name a program on `PATH` with an `install_hint`, or a `download` per platform: its URL, sha256 and size. CI fetches
-every download and compares its sha256. Never commit a server's binary.
+every download, and every package `with` it, and compares its sha256 and size. Never commit a server's binary.
+
+A server published on npm runs on swala's own Node.js (`"runtime": "node"`, swala >=0.6.0), never asking for a global
+`npm install`: its tarball as the `download` (`"format": "tar.gz"`), with `"unpack": "all"` and `program` inside the
+package when its script needs the files beside it (pyright's `langserver.index.js`), and other npm packages it needs
+in `with` (typescript-language-server's `typescript`, found through `${download:typescript}` in its `settings`). Keep an
+`install_hint` for systems swala has no Node.js for. The [typescript](plugins/typescript/plugin.json) and
+[python](plugins/python/plugin.json) plugins are the examples.
 
 ## Review
 

@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "id": "php",
+  "name": "PHP",
+  "version": "0.1.0",
+  "description": "PHP: tree-sitter coloring (the HTML around it too) and Phpactor, downloaded when it isn't installed.",
+  "publisher": "swala-plugins",
+  "authors": [
+    "The swala-plugins contributors"
+  ],
+  "tags": [
+    "php"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/forinda/swala-plugins",
+  "swala": ">=0.3.0",
+  "contributes": {
+    "grammars": [
+      {
+        "name": "php",
+        "file_types": [
+          ".php",
+          ".phtml",
+          ".php8",
+          ".phps"
+        ],
+        "source": {
+          "repository": "https://github.com/tree-sitter/tree-sitter-php",
+          "rev": "c1e13490bd656b8869cd47e6f74997ed46750a08",
+          "path": "php/src"
+        },
+        "highlights": "queries/highlights.scm",
+        "injections": "queries/injections.scm",
+        "later_wins": true,
+        "lexer": {
+          "line_comments": [
+            "//",
+            "#"
+          ],
+          "quotes": [
+            "\"",
+            "'"
+          ],
+          "numbers": true
+        }
+      }
+    ],
+    "language_servers": [
+      {
+        "name": "phpactor",
+        "language": "php",
+        "file_types": [
+          ".php",
+          ".phtml",
+          ".php8"
+        ],
+        "command": [
+          "phpactor",
+          "language-server"
+        ],
+        "install_hint": "Phpactor needs PHP 8.1 or later on PATH; swala downloads phpactor.phar when phpactor isn't installed",
+        "download": {
+          "linux-x86_64": {
+            "url": "https://github.com/phpactor/phpactor/releases/download/2026.11.22.0/phpactor.phar",
+            "sha256": "1ae84e18348754a94ad28b14d3ec341aded0d2c082be61e155bc33fc42690659",
+            "size": 4816289,
+            "format": "none"
+          },
+          "linux-aarch64": {
+            "url": "https://github.com/phpactor/phpactor/releases/download/2026.11.22.0/phpactor.phar",
+            "sha256": "1ae84e18348754a94ad28b14d3ec341aded0d2c082be61e155bc33fc42690659",
+            "size": 4816289,
+            "format": "none"
+          }
+        }
+      }
+    ]
+  }
+}

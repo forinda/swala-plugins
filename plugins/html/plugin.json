@@ -2,8 +2,9 @@
   "schema": 1,
   "id": "html",
   "name": "HTML",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "HTML: tree-sitter coloring (scripts and styles in their languages, with the JavaScript and CSS plugins installed) and vscode-html-language-server.",
+  "icon": "icon.svg",
   "publisher": "swala-plugins",
   "authors": [
     "The swala-plugins contributors"

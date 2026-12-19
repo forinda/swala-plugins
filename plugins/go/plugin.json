@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "id": "go",
+  "name": "Go",
+  "version": "0.1.0",
+  "description": "Go, go.mod and go.work: tree-sitter coloring and gopls.",
+  "publisher": "swala-plugins",
+  "authors": [
+    "The swala-plugins contributors"
+  ],
+  "tags": [
+    "go",
+    "golang"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/forinda/swala-plugins",
+  "swala": ">=0.3.0",
+  "contributes": {
+    "grammars": [
+      {
+        "name": "go",
+        "names": [
+          "golang"
+        ],
+        "file_types": [
+          ".go"
+        ],
+        "source": {
+          "repository": "https://github.com/tree-sitter/tree-sitter-go",
+          "rev": "1547678a9da59885853f5f5cc8a99cc203fa2e2c",
+          "path": "src"
+        },
+        "highlights": "queries/go/highlights.scm",
+        "later_wins": true,
+        "lexer": {
+          "line_comments": [
+            "//"
+          ],
+          "quotes": [
+            "\"",
+            "'",
+            "`"
+          ],
+          "numbers": true
+        }
+      },
+      {
+        "name": "gomod",
+        "file_types": [],
+        "files": [
+          "go.mod"
+        ],
+        "source": {
+          "repository": "https://github.com/camdencheek/tree-sitter-go-mod",
+          "rev": "3b01edce2b9ea6766ca19328d1850e456fde3103",
+          "path": "src"
+        },
+        "highlights": "queries/gomod/highlights.scm",
+        "later_wins": true,
+        "lexer": {
+          "line_comments": [
+            "//"
+          ],
+          "quotes": [
+            "\""
+          ]
+        }
+      },
+      {
+        "name": "gowork",
+        "file_types": [],
+        "files": [
+          "go.work"
+        ],
+        "source": {
+          "repository": "https://github.com/omertuc/tree-sitter-go-work",
+          "rev": "949a8a470559543857a62102c84700d291fc984c",
+          "path": "src"
+        },
+        "highlights": "queries/gowork/highlights.scm",
+        "later_wins": true,
+        "lexer": {
+          "line_comments": [
+            "//"
+          ],
+          "quotes": [
+            "\""
+          ]
+        }
+      }
+    ],
+    "language_servers": [
+      {
+        "name": "gopls",
+        "language": "go",
+        "file_types": [
+          ".go"
+        ],
+        "command": [
+          "gopls"
+        ],
+        "install_hint": "go install golang.org/x/tools/gopls@latest (puts gopls in $(go env GOPATH)/bin: have that on PATH)"
+      }
+    ]
+  }
+}

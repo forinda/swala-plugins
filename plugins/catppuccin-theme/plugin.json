@@ -2,8 +2,9 @@
   "schema": 1,
   "id": "catppuccin-theme",
   "name": "Catppuccin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Catppuccin's four flavors: Latte for light, Mocha, Macchiato or Frappé for dark.",
+  "icon": "icon.svg",
   "publisher": "swala-plugins",
   "authors": [
     "Catppuccin (colors)",

@@ -2,8 +2,9 @@
   "schema": 1,
   "id": "vscode-theme",
   "name": "VS Code Themes",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "VS Code's other built-in themes: Light+ and Dark+, Light and Dark (Visual Studio), and the High Contrast pair.",
+  "icon": "icon.svg",
   "publisher": "swala-plugins",
   "authors": [
     "Microsoft (VS Code)",
