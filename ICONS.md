@@ -16,6 +16,7 @@ project's terms below allow. A plugin for a language never suggests that the lan
 | markdown | Markdown mark | CC0-1.0 ([dcurtis/markdown-mark](https://github.com/dcurtis/markdown-mark)), drawn in grey so it reads on dark and light |
 | python | Python | The PSF's [trademark usage policy](https://www.python.org/psf/trademarks/) ([logos](https://www.python.org/community/logos/)); one color, as Simple Icons draws it |
 | typescript | TypeScript | Microsoft's [TypeScript branding](https://www.typescriptlang.org/branding) |
+| clarusjs | clarusjs | MIT ([forinda/clarusjs](https://github.com/forinda/clarusjs)'s logo, its colors fixed for both themes and the outline behind its letters left out) |
 
 The themes' icons are swatches drawn for this repository: their dark variant's background with its keyword, function
 and string colors, and a corner of their light variant's. Pets' icon is a cat drawn for it. All three are under this
