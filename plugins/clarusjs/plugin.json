@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "id": "clarusjs",
+  "name": "clarusjs",
+  "version": "0.2.0",
+  "description": "clarusjs .tscl templates: HTML tree-sitter coloring (scripts in TypeScript, styles in CSS, with those plugins installed) and the clarusjs language server, clarusjs-ls.",
+  "icon": "icon.svg",
+  "publisher": "swala-plugins",
+  "authors": [
+    "The swala-plugins contributors"
+  ],
+  "tags": [
+    "clarusjs",
+    "tscl",
+    "web"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/forinda/swala-plugins",
+  "swala": ">=0.6.0",
+  "contributes": {
+    "grammars": [
+      {
+        "name": "tscl",
+        "file_types": [
+          ".tscl"
+        ],
+        "symbol": "tree_sitter_html",
+        "source": {
+          "repository": "https://github.com/tree-sitter/tree-sitter-html",
+          "rev": "5a5ca8551a179998360b4a4ca2c0f366a35acc03",
+          "path": "src"
+        },
+        "highlights": "queries/highlights.scm",
+        "injections": "queries/injections.scm",
+        "lexer": {
+          "quotes": [
+            "\"",
+            "'"
+          ]
+        }
+      }
+    ],
+    "language_servers": [
+      {
+        "name": "clarusjs-ls",
+        "language": "tscl",
+        "file_types": [
+          ".tscl"
+        ],
+        "command": [
+          "clarusjs-ls",
+          "--stdio"
+        ],
+        "install_hint": "Node.js 22.12 or later is needed: install it, then npm install -g @clarusjs/language-server",
+        "runtime": "node",
+        "download": {
+          "linux-x86_64": {
+            "url": "https://registry.npmjs.org/@clarusjs/language-server/-/language-server-0.9.0.tgz",
+            "sha256": "5be27c5018cbbb77d41b01b585da5ed7c9c44d917359ecca787fc435df88cd09",
+            "size": 619785,
+            "format": "tar.gz",
+            "unpack": "all",
+            "program": "bin/clarusjs-ls.js"
+          },
+          "linux-aarch64": {
+            "url": "https://registry.npmjs.org/@clarusjs/language-server/-/language-server-0.9.0.tgz",
+            "sha256": "5be27c5018cbbb77d41b01b585da5ed7c9c44d917359ecca787fc435df88cd09",
+            "size": 619785,
+            "format": "tar.gz",
+            "unpack": "all",
+            "program": "bin/clarusjs-ls.js"
+          }
+        }
+      }
+    ]
+  }
+}
