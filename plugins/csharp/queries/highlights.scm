@@ -146,7 +146,6 @@
 
 [
   "add"
-  "alias"
   "as"
   "base"
   "break"
@@ -166,7 +165,6 @@
   "finally"
   "for"
   "foreach"
-  "global"
   "goto"
   "if"
   "implicit"
@@ -174,7 +172,6 @@
   "is"
   "lock"
   "namespace"
-  "notnull"
   "operator"
   "params"
   "return"
@@ -193,18 +190,27 @@
   "new"
   "await"
   "in"
-  "yield"
   "get"
   "set"
-  "when"
   "out"
   "ref"
-  "record"
-  "union"
   "init"
-  "with"
   "unsafe"
 ] @keyword
+
+;; Contextual keywords, each only in its own construct: elsewhere they're
+;; ordinary identifiers (`var with = 1;`), whose node holds the same token.
+
+(extern_alias_directive "alias" @keyword)
+(using_directive "global" @keyword)
+(type_parameter_constraint "notnull" @keyword)
+(record_declaration "record" @keyword)
+(union_declaration "union" @keyword)
+(catch_filter_clause "when" @keyword)
+(when_clause "when" @keyword)
+(with_expression "with" @keyword)
+(with_element "with" @keyword)
+(yield_statement "yield" @keyword)
 
 ;; Query expressions (LINQ). Each keyword is matched only inside its own clause:
 ;; these words are ordinary identifiers elsewhere (`var from = 1;`), and an

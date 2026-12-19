@@ -1,4 +1,4 @@
-; From tree-sitter-grammars/tree-sitter-toml v0.7.0 (64b56832c2cffe41758f28e05c756a3a98d16f41): queries/highlights.scm.
+; From tree-sitter-grammars/tree-sitter-toml v0.7.0 (64b56832c2cffe41758f28e05c756a3a98d16f41): queries/highlights.scm, a pair's key captured rather than the pair.
 
 ; Properties
 ;-----------
@@ -8,7 +8,7 @@
 (quoted_key) @string
 
 (pair
-  (bare_key)) @property
+  (bare_key) @property)
 
 (pair
   (dotted_key

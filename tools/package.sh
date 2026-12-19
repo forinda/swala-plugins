@@ -30,7 +30,9 @@ for dir in plugins/*/; do
     tools/build-wasm.sh "$dir" >/dev/null
     tar -C plugins --sort=name --owner=0 --group=0 --numeric-owner --mtime='2026-01-01' -czf "$archive" "$id"
     tools/notes.sh "$id" "$tag" >out/notes.md
-    gh release create "$tag" -R "$repo" --title "$id $version" --notes-file out/notes.md "$archive"
+    # Tagged at the commit the archive was made from: the icon's URL below
+    # reads the tag, so it must hold these bytes even if main moved since.
+    gh release create "$tag" -R "$repo" --target "$(git rev-parse HEAD)" --title "$id $version" --notes-file out/notes.md "$archive"
   fi
   sha=$(sha256sum "$archive" | cut -d' ' -f1); size=$(stat -c %s "$archive")
   # Its icon as released (in the archive), fetched by swala from the tag.

@@ -1,4 +1,10 @@
-; From tree-sitter/tree-sitter-go v0.25.0 at 1547678a9da59885853f5f5cc8a99cc203fa2e2c: queries/highlights.scm.
+; From tree-sitter/tree-sitter-go v0.25.0 at 1547678a9da59885853f5f5cc8a99cc203fa2e2c: queries/highlights.scm, its identifier rules moved first for later_wins.
+
+; Identifiers (first: later_wins, so the rules below override them on the same node)
+
+(type_identifier) @type
+(field_identifier) @property
+(identifier) @variable
 
 ; Function calls
 
@@ -20,12 +26,6 @@
 
 (method_declaration
   name: (field_identifier) @function.method)
-
-; Identifiers
-
-(type_identifier) @type
-(field_identifier) @property
-(identifier) @variable
 
 ; Operators
 

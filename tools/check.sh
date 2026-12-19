@@ -37,6 +37,10 @@ for id in "${changed[@]}"; do
     fi
   fi
   # Each download and the packages `with` it, once per url: sha256 and size.
+  # Every entry naming a url must say the same of it, or one would go unchecked.
+  while read -r url; do
+    echo "$dir/plugin.json: $url: entries disagree on its sha256 or size" >&2; status=1
+  done < <(jq -r '[.contributes.language_servers // [] | .[] | .download // {} | .[] | ., (.with // [] | .[]) | {url, sha256, size}] | group_by(.url) | .[] | select((map({sha256, size}) | unique | length) > 1) | .[0].url' "$dir/plugin.json")
   while read -r d; do
     url=$(jq -r .url <<<"$d"); want=$(jq -r .sha256 <<<"$d"); size=$(jq -r '.size // empty' <<<"$d")
     file=$(mktemp)

@@ -1,4 +1,4 @@
-; From tree-sitter/tree-sitter-rust v0.24.2 (77a3747266f4d621d0757825e6b11edcbf991ca5): queries/highlights.scm.
+; From tree-sitter/tree-sitter-rust v0.24.2 (77a3747266f4d621d0757825e6b11edcbf991ca5): queries/highlights.scm, its constant rule fixed and moved after constructors.
 
 ; Identifiers
 
@@ -8,13 +8,14 @@
 
 ; Identifier conventions
 
-; Assume all-caps names are constants
-((identifier) @constant
- (#match? @constant "^[A-Z][A-Z\\d_]+$'"))
-
 ; Assume uppercase names are enum constructors
 ((identifier) @constructor
  (#match? @constructor "^[A-Z]"))
+
+; Assume all-caps names are constants (after constructors: later_wins; and
+; upstream's stray ' after the $ left out, which kept it from ever matching)
+((identifier) @constant
+ (#match? @constant "^[A-Z][A-Z\\d_]+$"))
 
 ; Assume that uppercase names in paths are types
 ((scoped_identifier

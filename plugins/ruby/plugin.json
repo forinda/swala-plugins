@@ -64,7 +64,12 @@
           ".rake",
           ".gemspec",
           ".ru",
-          ".rbw"
+          ".rbw",
+          "Gemfile",
+          "Rakefile",
+          "Guardfile",
+          "Capfile",
+          "Vagrantfile"
         ],
         "command": [
           "ruby-lsp"

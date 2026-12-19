@@ -84,7 +84,11 @@
         "name": "taplo",
         "language": "toml",
         "file_types": [
-          ".toml"
+          ".toml",
+          "Cargo.lock",
+          "uv.lock",
+          "poetry.lock",
+          "Pipfile"
         ],
         "command": [
           "taplo",
