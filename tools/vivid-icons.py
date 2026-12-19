@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds plugins/vivid-icons from a checkout of Material Icon Theme (MIT).
 
-    tools/vivid-icons.py <path to vscode-material-icon-theme>
+    python3 tools/vivid-icons.py <path to vscode-material-icon-theme>
 
 Reads its mapping (src/core/icons/fileIcons.ts, folderIcons.ts) and its SVGs,
 and writes plugins/vivid-icons/icons/vivid.json (an Iconify JSON set) and the
@@ -29,8 +29,14 @@ import sys
 UPSTREAM = "https://github.com/material-extensions/vscode-material-icon-theme"
 MAX_ENTRIES = 4096
 MAX_GLOBS = 1024
+# Icons from elsewhere, in tools/vivid-extras/ (<name>.svg, <name>-light.svg),
+# over Material's for the same keys. Sources and licenses: tools/vivid-extras/README.md.
+EXTRAS = {
+    "tscl": {"types": [".tscl"], "languages": ["tscl"], "light": True},
+}
 FOLDER_FORMS = [("", ""), (".", ""), ("_", ""), ("__", "__"), ("-", "")]
 MAX_MANIFEST = 2 * 1024 * 1024  # plugin.max_manifest (swala 0.6.1)
+MAX_SET = 8 << 20  # icon_set.max_bytes
 PREFIX = "vivid"
 
 # Languages and tools most people open first: their icons win a place in
@@ -115,9 +121,9 @@ def tint(hexcolor):
     return "#%02x%02x%02x" % tuple(round(c * 255) for c in (r, g, b))
 
 
-def drawable(svg):
+def drawable(svg, tinted=True):
     """`svg` with its gradients as one color and its clip paths left out,
-    every color tinted; (body, width, height) for Iconify."""
+    every color tinted (unless not `tinted`); (body, width, height) for Iconify."""
     stops = {}
     for m in re.finditer(r"<(linearGradient|radialGradient)\b[^>]*\bid=\"([^\"]+)\"[^>]*>(.*?)</\1>", svg, re.S):
         colors = re.findall(r"stop-color=\"(#[0-9a-fA-F]{3,6})\"", m.group(3))
@@ -132,7 +138,8 @@ def drawable(svg):
     svg = re.sub(r"\sclip-path=\"[^\"]*\"", "", svg)
     svg = re.sub(r"url\(#([^)]+)\)", lambda m: stops.get(m.group(1), "#808080"), svg)
     svg = re.sub(r"<defs>\s*</defs>|<defs/>", "", svg)
-    svg = re.sub(r"#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b(?![0-9a-fA-F])", lambda m: tint(m.group(0)), svg)
+    if tinted:
+        svg = re.sub(r"#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b(?![0-9a-fA-F])", lambda m: tint(m.group(0)), svg)
     m = re.search(r"<svg\b([^>]*)>(.*)</svg>", svg, re.S)
     vb = re.search(r"viewBox=\"([^\"]+)\"", m.group(1)).group(1).split()
     x, y, w, h = (float(v) for v in vb)
@@ -178,6 +185,14 @@ def main(material):
         rule(".github/workflows/" + g, "github-actions-workflow", "file")
     for e in files:
         for ext in e.get("fileExtensions", []):
+            if ext.startswith("."):
+                # A dotfile and its forms (`.ncurc.json`): swala's types start
+                # after a name's first dot, so it's a whole name.
+                key = ext.lower()
+                if key not in names and len(names) < MAX_ENTRIES:
+                    names[key] = e["name"]
+                    used.add(e["name"])
+                continue
             key = "." + ext.lower()
             if key not in types and len(types) < MAX_ENTRIES:
                 types[key] = e["name"]
@@ -252,13 +267,29 @@ def main(material):
                 body, w, h = drawable(opened)
                 add(icons, out + "-open", body, w, h)
     open_map = {k: v for k, v in open_map.items() if v in icons}
+
+    # Languages Material hasn't, with their projects' own icons (EXTRAS),
+    # their colors as made.
+    here = os.path.dirname(os.path.abspath(__file__))
+    for name, extra in EXTRAS.items():
+        body, w, h = drawable(open(os.path.join(here, "vivid-extras", name + ".svg")).read(), tinted=False)
+        add(icons, name, body, w, h)
+        if extra.get("light"):
+            body, w, h = drawable(open(os.path.join(here, "vivid-extras", name + "-light.svg")).read(), tinted=False)
+            add(icons, name + "-light", body, w, h)
+            light[name] = name + "-light"
+        for t in extra.get("types", []):
+            types[t] = name
+        for l in extra.get("languages", []):
+            langs[l] = name
     folder_open = "folder-base-open" if "folder-base-open" in icons else ""
 
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugins", "vivid-icons")
     os.makedirs(os.path.join(root, "icons"), exist_ok=True)
-    with open(os.path.join(root, "icons", PREFIX + ".json"), "w") as out:
-        json.dump({"prefix": PREFIX, "info": {"name": "Vivid", "license": {"title": "MIT"}, "author": {"name": "Material Icon Theme for VS Code, by Material Extensions; tinted for swala", "url": "https://github.com/material-extensions/vscode-material-icon-theme"}}, "icons": icons}, out, separators=(",", ":"), sort_keys=True)
-        out.write("\n")
+    set_path = os.path.join(root, "icons", PREFIX + ".json")
+    set_text = json.dumps({"prefix": PREFIX, "info": {"name": "Vivid", "license": {"title": "MIT"}, "author": {"name": "Material Icon Theme for VS Code, by Material Extensions; tinted for swala", "url": "https://github.com/material-extensions/vscode-material-icon-theme"}}, "icons": icons}, separators=(",", ":"), sort_keys=True) + "\n"
+    if len(set_text.encode()) > MAX_SET:
+        sys.exit(f"{set_path} would be {len(set_text.encode())} bytes; swala reads at most {MAX_SET}")
     manifest_path = os.path.join(root, "plugin.json")
     manifest = json.load(open(manifest_path))
     manifest["contributes"]["icon_sets"] = [{
@@ -269,8 +300,13 @@ def main(material):
     text = json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
     if len(text.encode()) > MAX_MANIFEST:
         sys.exit(f"plugin.json would be {len(text.encode())} bytes; swala reads at most {MAX_MANIFEST}")
-    with open(manifest_path, "w") as out:
-        out.write(text)
+    # Both written beside their places first, then renamed: a failure leaves
+    # the old pair as it was, never a manifest naming icons the set lacks.
+    for path, body in ((set_path, set_text), (manifest_path, text)):
+        with open(path + ".new", "w") as out:
+            out.write(body)
+    os.replace(set_path + ".new", set_path)
+    os.replace(manifest_path + ".new", manifest_path)
     print(f"{len(icons)} icons; {len(globs)} rules, {len(types)} types, {len(names)} names, {len(folder_map)} folders "
           f"({len(open_map)} open), {len(light)} light, {len(langs)} languages", file=sys.stderr)
 
