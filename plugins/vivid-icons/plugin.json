@@ -1636,7 +1636,8 @@
             ".cleanpeg": "peg",
             ".pegjs": "peg",
             ".pest": "peg",
-            ".gram": "peg"
+            ".gram": "peg",
+            ".tscl": "tscl"
           },
           "names": {
             "jakefile": "javascript",
@@ -11823,7 +11824,8 @@
             "verse": "verse-light",
             "wakatime": "wakatime-light",
             "warp": "warp-light",
-            "zeabur": "zeabur-light"
+            "zeabur": "zeabur-light",
+            "tscl": "tscl-light"
           },
           "languages": {
             "git": "git",
@@ -12018,7 +12020,8 @@
             "nginx": "nginx",
             "cue": "cue",
             "lean": "lean",
-            "skill": "skill"
+            "skill": "skill",
+            "tscl": "tscl"
           },
           "file": "document",
           "folder": "folder-base",
