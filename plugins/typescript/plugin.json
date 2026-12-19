@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "typescript",
   "name": "TypeScript",
-  "version": "0.2.1",
+  "version": "1.2.0",
   "description": "TypeScript and TSX: tree-sitter coloring and typescript-language-server, downloaded and run on swala's Node.js.",
   "icon": "icon.svg",
   "publisher": "swala-plugins",
