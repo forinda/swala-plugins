@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "markdown",
   "name": "Markdown",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Markdown: the marksman language server (links, headings, references); swala colors Markdown itself.",
   "icon": "icon.svg",
   "publisher": "swala-plugins",
@@ -28,7 +28,21 @@
           "marksman",
           "server"
         ],
-        "install_hint": "marksman: https://github.com/artempyanykh/marksman/releases"
+        "install_hint": "marksman: https://github.com/artempyanykh/marksman/releases",
+        "download": {
+          "linux-x86_64": {
+            "url": "https://github.com/artempyanykh/marksman/releases/download/2026-12-18/marksman-linux-x64",
+            "sha256": "17fefa47545f798cea8b92fe28a4a1e12c9bde016035c0f040a9cca363ca2f84",
+            "size": 22889635,
+            "format": "none"
+          },
+          "linux-aarch64": {
+            "url": "https://github.com/artempyanykh/marksman/releases/download/2026-12-18/marksman-linux-arm64",
+            "sha256": "63ee15f8e766cdc1dc9546a15755077af7adf02b46777eb3b579e9ad1b79e7d0",
+            "size": 22221245,
+            "format": "none"
+          }
+        }
       }
     ]
   }
