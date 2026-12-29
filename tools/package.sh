@@ -3,7 +3,8 @@
 # out/<id>@<version>.tar.gz, released as tag <id>@<version> (@ is in
 # neither an id nor a version, so no two plugins share a tag); then
 # index.json (all plugins' latest) uploaded to the rolling `index`
-# release. A release's notes: the pull requests that changed the plugin
+# release (an add-on server's languages and file types left out: swala
+# suggests a plugin by them, and an add-on isn't what a file needs). A release's notes: the pull requests that changed the plugin
 # since its last release (tools/notes.sh). Run by the release workflow on
 # main, with the whole history. Needs gh, jq, git, zig.
 set -euo pipefail
@@ -43,8 +44,8 @@ for dir in plugins/*/; do
   entries+=("$(jq -c --arg url "https://github.com/$repo/releases/download/$tag/$tag.tar.gz" --arg sha "$sha" --argjson size "$size" --argjson icon "$icon" '{
     id, version, name, description, publisher, authors, tags, swala,
     kinds: (.contributes // {} | keys),
-    languages: [.contributes.grammars // [] | .[] | .name] + [.contributes.language_servers // [] | .[] | .language] | unique,
-    file_types: [(.contributes.grammars // [] | .[] | .file_types // [] | .[]), (.contributes.language_servers // [] | .[] | .file_types // [] | .[]), (.contributes.file_types // {} | keys[])] | unique,
+    languages: [.contributes.grammars // [] | .[] | .name] + [.contributes.language_servers // [] | .[] | select(.role != "add-on") | .language] | unique,
+    file_types: [(.contributes.grammars // [] | .[] | .file_types // [] | .[]), (.contributes.language_servers // [] | .[] | select(.role != "add-on") | .file_types // [] | .[]), (.contributes.file_types // {} | keys[])] | unique,
     files: [.contributes.grammars // [] | .[] | .files // [] | .[]] | unique,
     url: $url, sha256: $sha, size: $size } + (if $icon then {icon: $icon} else {} end)' "$m")")
 done
