@@ -1,7 +1,7 @@
 # swala-plugins
 
 Plugins for [swala](https://github.com/forinda/swala): languages (grammars and language servers), code plugins
-that run in swala's WebAssembly sandbox (Pets: an ASCII cat), color themes, and later icon sets, formatters and linters. swala itself comes with JSON, Zig and Markdown; everything else is a plugin
+that run in swala's WebAssembly sandbox (Pets: an ASCII cat), color themes, and later icon sets, formatters and linters. swala itself comes with JSON and Markdown (and Zig's colors, without a language server); everything else is a plugin
 here, so swala stays small and you add only what you use.
 
 ## Installing
@@ -57,15 +57,25 @@ server not installed is said in swala with how to get it.
 | `go` | Go, go.mod, go.work | `.go`, `go.mod`, `go.work` | gopls |
 | `html` | HTML | `.html`, `.htm`, `.xhtml` | vscode-html-language-server |
 | `java-kotlin` | Java, Kotlin | `.java`; `.kt`, `.kts` | jdtls, kotlin-language-server (each needs a JDK) |
-| `javascript` | JavaScript | `.js`, `.mjs`, `.cjs`, `.jsx` | typescript-language-server |
+| `emmet` | HTML, CSS, SCSS, Less, SVG, XML | (adds to their own) | emmet-language-server, an add-on beside their main server |
+| `javascript` | JavaScript | `.js`, `.mjs`, `.cjs`, `.jsx` | none (the `typescript` plugin's) |
+| `json` | JSON, JSONC | `.json`, `.jsonc` (colored by swala itself) | vscode-json-language-server, with schemas for swala's own files |
 | `markdown` | Markdown | `.md`, `.markdown` (colored by swala itself) | marksman |
 | `php` | PHP | `.php`, `.phtml`, `.php8`, `.phps` (the HTML around it too) | Phpactor (downloaded when it isn't installed; needs PHP) |
 | `python` | Python | `.py`, `.pyi`, `.pyw` | pyright |
 | `ruby` | Ruby | `.rb`, `.rake`, `.gemspec`, `.ru`, `.rbw`, `Gemfile`, `Rakefile`, `Vagrantfile`… | ruby-lsp |
 | `rust` | Rust | `.rs` | rust-analyzer (downloaded when it isn't installed) |
 | `sql` | SQL | `.sql`, `.psql`, `.pgsql`, `.mysql` | sqls (downloaded when it isn't installed, x86_64) |
-| `typescript` | TypeScript | `.ts`, `.mts`, `.cts`, `.tsx` | typescript-language-server |
+| `typescript` | TypeScript, TSX, JavaScript, JSX | `.ts`, `.mts`, `.cts`, `.tsx`; `.js`, `.mjs`, `.cjs`, `.jsx` | typescript-language-server (downloaded, with TypeScript), or TypeScript 7 (Select TypeScript Version) |
 | `yaml-toml` | YAML, TOML | `.yaml`, `.yml`; `.toml`, `Cargo.lock`, `uv.lock`, `poetry.lock`, `Pipfile` | Taplo for TOML (downloaded when it isn't installed) |
+
+## Composers
+
+Agents in swala's Composer (the Agent Client Protocol).
+
+| Plugin | Agent |
+|---|---|
+| `claude` | Claude, through `claude-agent-acp` (off until you turn it on in Plugins) |
 
 ## Themes
 
