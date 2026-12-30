@@ -3,7 +3,7 @@
   "id": "java-kotlin",
   "name": "Java and Kotlin",
   "version": "0.2.0",
-  "description": "Java and Kotlin: tree-sitter coloring, Eclipse JDT LS (downloaded, on swala's own Java) and kotlin-language-server.",
+  "description": "Java and Kotlin: tree-sitter coloring, Eclipse JDT LS (on swala's own Java) and JetBrains' kotlin-lsp, both downloaded.",
   "publisher": "swala-plugins",
   "authors": [
     "The swala-plugins contributors"
@@ -153,16 +153,37 @@
         }
       },
       {
-        "name": "kotlin-language-server",
+        "name": "kotlin-lsp",
         "language": "kotlin",
         "file_types": [
           ".kt",
           ".kts"
         ],
         "command": [
-          "kotlin-language-server"
+          "kotlin-lsp",
+          "--stdio"
         ],
-        "install_hint": "kotlin-language-server needs a JDK 11 or later: its release from github.com/fwcd/kotlin-language-server, bin/ on PATH"
+        "install_hint": "JetBrains' kotlin-lsp is downloaded by swala (about 380 MB, with its own Java); else its release's bin/intellij-server on PATH as kotlin-lsp",
+        "download": {
+          "linux-x86_64": {
+            "url": "https://download.jetbrains.com/language-server/kotlin-server/271.6135.0/kotlin-server-271.6135.0.tar.gz",
+            "sha256": "e0407b58bd94622dad6ceb8752cb146b970fdaa12ee6ea8d34d36a1b1f9fd08d",
+            "size": 379959714,
+            "format": "tar.gz",
+            "unpack": "all",
+            "program": "bin/intellij-server",
+            "version": "271.6135.0"
+          },
+          "linux-aarch64": {
+            "url": "https://download.jetbrains.com/language-server/kotlin-server/271.6135.0/kotlin-server-271.6135.0-aarch64.tar.gz",
+            "sha256": "275753f169c46c596d09caae44858077b625a57e164ddea5273441b7fd783353",
+            "size": 378940252,
+            "format": "tar.gz",
+            "unpack": "all",
+            "program": "bin/intellij-server",
+            "version": "271.6135.0"
+          }
+        }
       }
     ]
   }
