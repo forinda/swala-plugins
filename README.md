@@ -56,7 +56,7 @@ server not installed is said in swala with how to get it.
 | `dotenv` | .env | `.env` | none |
 | `go` | Go, go.mod, go.work | `.go`, `go.mod`, `go.work` | gopls |
 | `html` | HTML | `.html`, `.htm`, `.xhtml` | vscode-html-language-server |
-| `java-kotlin` | Java, Kotlin | `.java`; `.kt`, `.kts` | jdtls, kotlin-language-server (each needs a JDK) |
+| `java-kotlin` | Java, Kotlin | `.java`; `.kt`, `.kts` | jdtls (downloaded, on swala's own Java), kotlin-lsp (downloaded, with its own Java) |
 | `emmet` | HTML, CSS, SCSS, Less, SVG, XML | (adds to their own) | emmet-language-server, an add-on beside their main server |
 | `javascript` | JavaScript | `.js`, `.mjs`, `.cjs`, `.jsx` | none (the `typescript` plugin's) |
 | `json` | JSON, JSONC | `.json`, `.jsonc` (colored by swala itself) | vscode-json-language-server, with schemas for swala's own files |
