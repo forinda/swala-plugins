@@ -2,8 +2,8 @@
   "schema": 1,
   "id": "java-kotlin",
   "name": "Java and Kotlin",
-  "version": "0.1.0",
-  "description": "Java and Kotlin: tree-sitter coloring, jdtls and kotlin-language-server.",
+  "version": "0.2.0",
+  "description": "Java and Kotlin: tree-sitter coloring, Eclipse JDT LS (on swala's own Java) and JetBrains' kotlin-lsp, both downloaded.",
   "publisher": "swala-plugins",
   "authors": [
     "The swala-plugins contributors"
@@ -15,7 +15,7 @@
   ],
   "license": "MIT",
   "homepage": "https://github.com/forinda/swala-plugins",
-  "swala": ">=0.3.0",
+  "swala": ">=0.12.0",
   "contributes": {
     "grammars": [
       {
@@ -77,22 +77,113 @@
         "file_types": [
           ".java"
         ],
+        "runtime": "java",
         "command": [
-          "jdtls"
+          "${runtime}",
+          "-Declipse.application=org.eclipse.jdt.ls.core.id1",
+          "-Dosgi.bundles.defaultStartLevel=4",
+          "-Declipse.product=org.eclipse.jdt.ls.core.product",
+          "-Dosgi.checkConfiguration=true",
+          "-Dosgi.sharedConfiguration.area=${package}/${download.config}",
+          "-Dosgi.sharedConfiguration.area.readOnly=true",
+          "-Dosgi.configuration.cascaded=true",
+          "-Xms1G",
+          "--add-modules=ALL-SYSTEM",
+          "--add-opens",
+          "java.base/java.util=ALL-UNNAMED",
+          "--add-opens",
+          "java.base/java.lang=ALL-UNNAMED",
+          "-jar",
+          "${package}/plugins/org.eclipse.equinox.launcher_1.8.0.v20260804-1928.jar",
+          "-configuration",
+          "${storage}/config",
+          "-data",
+          "${storage}/workspace"
         ],
-        "install_hint": "jdtls needs a JDK 21 or later: your distribution's jdtls package, or Eclipse JDT LS's release with its bin/ on PATH"
+        "install_hint": "Eclipse JDT LS is downloaded by swala; it runs on Java 21 or later (swala downloads its own when there is none)",
+        "download": {
+          "linux-x86_64": {
+            "url": "https://download.eclipse.org/jdtls/milestones/1.64.0/jdt-language-server-1.64.0-202612071418.tar.gz",
+            "sha256": "3621cbc4649c676873676bfde8bcf07bf3ed08da19e04bd98ab8aff5debdf6fd",
+            "size": 50600952,
+            "format": "tar.gz",
+            "unpack": "all",
+            "program": "plugins/org.eclipse.equinox.launcher_1.8.0.v20260804-1928.jar",
+            "version": "1.64.0",
+            "vars": {
+              "config": "config_linux"
+            }
+          },
+          "linux-aarch64": {
+            "url": "https://download.eclipse.org/jdtls/milestones/1.64.0/jdt-language-server-1.64.0-202612071418.tar.gz",
+            "sha256": "3621cbc4649c676873676bfde8bcf07bf3ed08da19e04bd98ab8aff5debdf6fd",
+            "size": 50600952,
+            "format": "tar.gz",
+            "unpack": "all",
+            "program": "plugins/org.eclipse.equinox.launcher_1.8.0.v20260804-1928.jar",
+            "version": "1.64.0",
+            "vars": {
+              "config": "config_linux_arm"
+            }
+          },
+          "linux-x86_64-musl": {
+            "url": "https://download.eclipse.org/jdtls/milestones/1.64.0/jdt-language-server-1.64.0-202612071418.tar.gz",
+            "sha256": "3621cbc4649c676873676bfde8bcf07bf3ed08da19e04bd98ab8aff5debdf6fd",
+            "size": 50600952,
+            "format": "tar.gz",
+            "unpack": "all",
+            "program": "plugins/org.eclipse.equinox.launcher_1.8.0.v20260804-1928.jar",
+            "version": "1.64.0",
+            "vars": {
+              "config": "config_linux"
+            }
+          },
+          "linux-aarch64-musl": {
+            "url": "https://download.eclipse.org/jdtls/milestones/1.64.0/jdt-language-server-1.64.0-202612071418.tar.gz",
+            "sha256": "3621cbc4649c676873676bfde8bcf07bf3ed08da19e04bd98ab8aff5debdf6fd",
+            "size": 50600952,
+            "format": "tar.gz",
+            "unpack": "all",
+            "program": "plugins/org.eclipse.equinox.launcher_1.8.0.v20260804-1928.jar",
+            "version": "1.64.0",
+            "vars": {
+              "config": "config_linux_arm"
+            }
+          }
+        }
       },
       {
-        "name": "kotlin-language-server",
+        "name": "kotlin-lsp",
         "language": "kotlin",
         "file_types": [
           ".kt",
           ".kts"
         ],
         "command": [
-          "kotlin-language-server"
+          "kotlin-lsp",
+          "--stdio"
         ],
-        "install_hint": "kotlin-language-server needs a JDK 11 or later: its release from github.com/fwcd/kotlin-language-server, bin/ on PATH"
+        "install_hint": "JetBrains' kotlin-lsp is downloaded by swala (about 380 MB, with its own Java); else its release's bin/intellij-server on PATH as kotlin-lsp",
+        "download": {
+          "linux-x86_64": {
+            "url": "https://download.jetbrains.com/language-server/kotlin-server/271.6135.0/kotlin-server-271.6135.0.tar.gz",
+            "sha256": "e0407b58bd94622dad6ceb8752cb146b970fdaa12ee6ea8d34d36a1b1f9fd08d",
+            "size": 379959714,
+            "format": "tar.gz",
+            "unpack": "all",
+            "program": "bin/intellij-server",
+            "version": "271.6135.0"
+          },
+          "linux-aarch64": {
+            "url": "https://download.jetbrains.com/language-server/kotlin-server/271.6135.0/kotlin-server-271.6135.0-aarch64.tar.gz",
+            "sha256": "275753f169c46c596d09caae44858077b625a57e164ddea5273441b7fd783353",
+            "size": 378940252,
+            "format": "tar.gz",
+            "unpack": "all",
+            "program": "bin/intellij-server",
+            "version": "271.6135.0"
+          }
+        }
       }
     ]
   }
