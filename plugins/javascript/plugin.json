@@ -3,7 +3,7 @@
   "id": "javascript",
   "name": "JavaScript",
   "version": "0.3.0",
-  "description": "JavaScript and JSX: tree-sitter coloring. The typescript plugin gives them a language server.",
+  "description": "JavaScript and JSX: tree-sitter coloring. The typescript plugin (1.4.0 or later) gives them a language server.",
   "icon": "icon.svg",
   "publisher": "swala-plugins",
   "authors": [
@@ -16,7 +16,7 @@
   ],
   "license": "MIT",
   "homepage": "https://github.com/forinda/swala-plugins",
-  "swala": ">=0.6.0",
+  "swala": ">=0.10.0",
   "contributes": {
     "grammars": [
       {
