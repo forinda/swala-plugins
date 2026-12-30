@@ -2,8 +2,8 @@
   "schema": 1,
   "id": "java-kotlin",
   "name": "Java and Kotlin",
-  "version": "0.1.0",
-  "description": "Java and Kotlin: tree-sitter coloring, jdtls and kotlin-language-server.",
+  "version": "0.2.0",
+  "description": "Java and Kotlin: tree-sitter coloring, Eclipse JDT LS (downloaded, on swala's own Java) and kotlin-language-server.",
   "publisher": "swala-plugins",
   "authors": [
     "The swala-plugins contributors"
@@ -15,7 +15,7 @@
   ],
   "license": "MIT",
   "homepage": "https://github.com/forinda/swala-plugins",
-  "swala": ">=0.3.0",
+  "swala": ">=0.12.0",
   "contributes": {
     "grammars": [
       {
@@ -77,10 +77,80 @@
         "file_types": [
           ".java"
         ],
+        "runtime": "java",
         "command": [
-          "jdtls"
+          "${runtime}",
+          "-Declipse.application=org.eclipse.jdt.ls.core.id1",
+          "-Dosgi.bundles.defaultStartLevel=4",
+          "-Declipse.product=org.eclipse.jdt.ls.core.product",
+          "-Dosgi.checkConfiguration=true",
+          "-Dosgi.sharedConfiguration.area=${package}/${download.config}",
+          "-Dosgi.sharedConfiguration.area.readOnly=true",
+          "-Dosgi.configuration.cascaded=true",
+          "-Xms1G",
+          "--add-modules=ALL-SYSTEM",
+          "--add-opens",
+          "java.base/java.util=ALL-UNNAMED",
+          "--add-opens",
+          "java.base/java.lang=ALL-UNNAMED",
+          "-jar",
+          "${package}/plugins/org.eclipse.equinox.launcher_1.8.0.v20260804-1928.jar",
+          "-configuration",
+          "${storage}/config",
+          "-data",
+          "${storage}/workspace"
         ],
-        "install_hint": "jdtls needs a JDK 21 or later: your distribution's jdtls package, or Eclipse JDT LS's release with its bin/ on PATH"
+        "install_hint": "Eclipse JDT LS is downloaded by swala; it runs on Java 21 or later (swala downloads its own when there is none)",
+        "download": {
+          "linux-x86_64": {
+            "url": "https://download.eclipse.org/jdtls/milestones/1.64.0/jdt-language-server-1.64.0-202612071418.tar.gz",
+            "sha256": "3621cbc4649c676873676bfde8bcf07bf3ed08da19e04bd98ab8aff5debdf6fd",
+            "size": 50600952,
+            "format": "tar.gz",
+            "unpack": "all",
+            "program": "plugins/org.eclipse.equinox.launcher_1.8.0.v20260804-1928.jar",
+            "version": "1.64.0",
+            "vars": {
+              "config": "config_linux"
+            }
+          },
+          "linux-aarch64": {
+            "url": "https://download.eclipse.org/jdtls/milestones/1.64.0/jdt-language-server-1.64.0-202612071418.tar.gz",
+            "sha256": "3621cbc4649c676873676bfde8bcf07bf3ed08da19e04bd98ab8aff5debdf6fd",
+            "size": 50600952,
+            "format": "tar.gz",
+            "unpack": "all",
+            "program": "plugins/org.eclipse.equinox.launcher_1.8.0.v20260804-1928.jar",
+            "version": "1.64.0",
+            "vars": {
+              "config": "config_linux_arm"
+            }
+          },
+          "linux-x86_64-musl": {
+            "url": "https://download.eclipse.org/jdtls/milestones/1.64.0/jdt-language-server-1.64.0-202612071418.tar.gz",
+            "sha256": "3621cbc4649c676873676bfde8bcf07bf3ed08da19e04bd98ab8aff5debdf6fd",
+            "size": 50600952,
+            "format": "tar.gz",
+            "unpack": "all",
+            "program": "plugins/org.eclipse.equinox.launcher_1.8.0.v20260804-1928.jar",
+            "version": "1.64.0",
+            "vars": {
+              "config": "config_linux"
+            }
+          },
+          "linux-aarch64-musl": {
+            "url": "https://download.eclipse.org/jdtls/milestones/1.64.0/jdt-language-server-1.64.0-202612071418.tar.gz",
+            "sha256": "3621cbc4649c676873676bfde8bcf07bf3ed08da19e04bd98ab8aff5debdf6fd",
+            "size": 50600952,
+            "format": "tar.gz",
+            "unpack": "all",
+            "program": "plugins/org.eclipse.equinox.launcher_1.8.0.v20260804-1928.jar",
+            "version": "1.64.0",
+            "vars": {
+              "config": "config_linux_arm"
+            }
+          }
+        }
       },
       {
         "name": "kotlin-language-server",
